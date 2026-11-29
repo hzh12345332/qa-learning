@@ -25,7 +25,7 @@ python -m pytest --env=prod         # 换 prod 配置跑
 python -m pytest --env=uat          # 退出码 4（命令行用法错误）
 ```
 
-## 今天搞清的八点
+## 今天搞清的九点
 
 1. **`pytest.ini` 四个键**：`testpaths`（默认路径）/ `addopts`（默认参数）/ `pythonpath`（模块搜索路径）/ `markers`（注册标记）。**写在 repo 根，`rootdir` 才对。**
 2. **`ERROR` + `Interrupted` ≠ `FAILED`**：前者是**收集期**出错，**一条用例都没跑**；后者是跑了但挂了。
@@ -35,6 +35,12 @@ python -m pytest --env=uat          # 退出码 4（命令行用法错误）
 6. **失败快照靠两个钩子**：`requests.Session.hooks["response"]` 记每次请求 + `pytest_runtest_makereport` 在失败时塞进 `rep.sections`。**缺第一个就没内容可塞。**
 7. **作用域按「要不要承载单条用例的状态」定**：`cfg` 只读一份 → **session**；`client` 要给每条用例独立记录 → **function**。
 8. **断言通过时是沉默的**：`1 passed` 里没有任何数字。想看值必须 `print` + `-s`；不想看数字但想验证，就用 `assert`。
+9. **`import` 能不能成功，只看 `sys.path`**（实测三种布局）：
+   - `asserts.py` 和测试**同目录** → ✅ 能跑（测试目录被自动插入）
+   - 在 **conftest 旁边**（父目录）→ ✅ 能跑，但**靠副作用**
+   - 在**兄弟目录** `week05/common/` → ❌ `ModuleNotFoundError` + `Interrupted`（一条用例都没跑）
+
+   **所以配 `pythonpath`，别靠布局运气。**
 
 ## 备注（今天的坑）
 

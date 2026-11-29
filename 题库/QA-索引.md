@@ -25,20 +25,20 @@
 |---|---|---|---|---|
 | Q001 | `COUNT(条件)` 为什么算错 | 布尔值永远 0/1，不为 NULL | day13/错题清单 | ✅ |
 | Q002 | Cookie 和 Session 的区别 | Cookie 是索引，Session 是内容 | day16 §2.1 | ✅ |
-| Q003 | JWT 为什么不能立即撤销 | 服务端不存任何东西 | day16 §3.4 | 🔁 |
-| Q004 | refresh token 治哪个代价 | 只治前两个，且只是压缩窗口 | day16 §3.4 | 🔁 |
-| Q005 | 无状态的缺点是什么 | 不是"会被抓"，是"没法止血" | day16 §3.4 | 🔁 |
+| Q003 | JWT 为什么不能立即撤销 | 服务端不存任何东西 | day16 §3.4 | ✅ |
+| Q004 | refresh token 治哪个代价 | 只治前两个，且只是压缩窗口 | day16 §3.4 | ✅ |
+| Q005 | 无状态的缺点是什么 | 不是"会被抓"，是"没法止血" | day16 §3.4 | ✅ |
 | Q006 | `-D` 会改变请求方法吗 | 不会，它只打印响应头 | day16 §1.3 | ✅ |
 | Q007 | 状态码 200 能证明业务成功吗 | 不能，只证明服务器回话了 | day15 §Q5 | ✅ |
-| Q008 | httpbin 的 /bearer 为什么任意 token 都 200 | 它只校验格式不校验值，是"假鉴权" | day17 | ⬜ |
-| Q009 | 怎么测出"只验格式不验身份"的接口 | 拿一个无效但格式合法的 token 去请求 | day17 | ⬜ |
-| Q010 | Basic Auth 的 401 是因为密码错吗 | 不是，是类型不匹配（端点要 Bearer） | day17 | ⬜ |
-| Q011 | `pm.response.json()` 在 401 响应上报 JSONError 是为什么 | 失败响应的 body 可能不是 JSON，解析会抛异常 | day17 | ⬜ |
+| Q008 | httpbin 的 /bearer 为什么任意 token 都 200 | 它只校验格式不校验值，是"假鉴权" | day17 | ✅ |
+| Q009 | 怎么测出"只验格式不验身份"的接口 | 拿一个无效但格式合法的 token 去请求 | day17 | ✅ |
+| Q010 | Basic Auth 的 401 是因为密码错吗 | 不是，是类型不匹配（端点要 Bearer） | day17 | ✅ |
+| Q011 | `pm.response.json()` 在 401 响应上报 JSONError 是为什么 | 失败响应的 body 可能不是 JSON，解析会抛异常 | day17 | ✅ |
 | Q012 | 断言"响应里不能有 X"该怎么写 | 用 `pm.response.text()` 做子串检查，别用 `json()` | day17 | ⬜ |
 | Q013 | `pm.response.json().data.token` 报 undefined 是为什么 | 这个接口根本不返回 token，字段不存在 | day17 | ⬜ |
 | Q014 | 断言该怎么确定字段路径 | 先看响应 Body 的实际 JSON，再按结构写 | day17 | ⬜ |
 | Q015 | `.not.be.empty` 遇到 undefined 为什么报错 | 要先 `.to.be.a('string')` 再 `.not.empty` | day17 | ⬜ |
-| Q016 | 为什么 401 的响应 body 是空的 | 安全上不泄露失败原因，框架默认只给状态码 | day17 | ⬜ |
+| Q016 | 为什么 401 的响应 body 是空的 | 安全上不泄露失败原因，框架默认只给状态码 | day17 | ✅ |
 | Q017 | `pm.response.json()` 报 JSONError 怎么排查 | 先看 Response Size 里 Body 是不是 0，再看 Content-Type | day17 | ⬜ |
 | Q018 | `jsonSchema` 报错 "should be number" 是什么意思 | 说的是 schema 要求，不是实际类型；实际值要自己看响应体 | day18 §1.2 | 🔁 |
 | Q019 | 怎么让断言报错带上实际值 | 用 `pm.expect(实际值).to.be.a('类型')`，别用 schema | day18 §1.2 | 🔁 |
@@ -73,13 +73,13 @@
 | Q048 | `@contextmanager` 怎么实现的 | 用生成器：yield 之前是 enter，之后是 exit，要 try/finally | day28 | 🔁 |
 | Q049 | 为什么用 logging 不用 print | 能分级、能按级别关、能同时写文件、自带时间和来源 | day28 | 🔁 |
 | Q050 | pytest 怎么知道哪些函数是测试 | 文件 `test_*.py` 或 `*_test.py`；函数以 `test` 开头（惯例 `test_`）；类 `Test` 开头且没有 `__init__` | day29 | 🔁 |
-| Q051 | pytest 的 assert 为什么比 unittest 的 assertXxx 好用 | 一个裸 assert 通吃所有比较，不用记 30 个方法名；断言重写让失败时打印中间值 | day29 | 🔁 |
-| Q052 | pytest 退出码 5 是什么意思，为什么不能当成功 | 没收集到任何用例；测试根本没跑，比失败更该报错 | day29 | 🔁 |
+| Q051 | pytest 的 assert 为什么比 unittest 的 assertXxx 好用 | 一个裸 assert 通吃所有比较，不用记 30 个方法名；断言重写让失败时打印中间值 | day29 | ✅ |
+| Q052 | pytest 退出码 5 是什么意思，为什么不能当成功 | 没收集到任何用例；测试根本没跑，比失败更该报错 | day29 | ✅ |
 | Q053 | fixture 和普通函数的区别 | 用例写参数名声明需求，pytest 找同名 fixture 先执行再把返回值注入参数，不用显式调用 | day30 | 🔁 |
 | Q054 | yield 版 fixture 的清理何时执行 | 用例结束后；scope 决定时机（module 在模块末、session 在整轮末），多个 fixture 逆序收尾 | day30 | 🔁 |
-| Q055 | 什么情况不能把 fixture 设成 session 作用域 | 有状态或会被用例修改的东西；共享会串味，导致单跑绿、一起跑红 | day30 | 🔁 |
+| Q055 | 什么情况不能把 fixture 设成 session 作用域 | 有状态或会被用例修改的东西；共享会串味，导致单跑绿、一起跑红 | day30 | ✅ |
 | Q056 | conftest.py 是干什么的，为什么不用 import | pytest 自动加载的配置/夹具文件，放 fixture；同目录及子目录的测试自动可用，靠目录树加载而不是 import | day31 | 🔁 |
-| Q057 | 多个 conftest.py 的 fixture 谁覆盖谁 | 就近优先（子目录覆盖父目录）；fixture 只向下生效，父目录用不了子目录的 | day31 | 🔁 |
+| Q057 | 多个 conftest.py 的 fixture 谁覆盖谁 | 就近优先（子目录覆盖父目录）；fixture 只向下生效，父目录用不了子目录的 | day31 | ✅ |
 | Q058 | conftest.py 出错会怎样 | 加载期报 ImportError，退出码 4，整轮一条测试都跑不起来 | day31 | 🔁 |
 | Q059 | parametrize 的三个要素 | 参数名字符串（"a,b"）+ 数据组列表（每组一个元组）+ 函数签名同名收参数 | day32 | 🔁 |
 | Q060 | ids 是干什么的，不写会怎样 | 自定义用例名让失败定位更清楚；不写就自动用参数值拼成 [1-200] | day32 | 🔁 |
@@ -94,4 +94,10 @@
 ## 归档区（连续三次 ✅，不再复习）
 
 | ID | 问题 | 归档日期 |
-|---|---|---|
+| --- | --- | --- |
+| Q001 | `COUNT(条件)` 为什么算错 | 2026-11-29 |
+| Q002 | Cookie 和 Session 的区别 | 2026-11-29 |
+| Q006 | `-D` 会改变请求方法吗 | 2026-11-29 |
+| Q007 | 状态码 200 能证明业务成功吗 | 2026-11-29 |
+| Q020 | URL 栏里写了 GET 会报什么错 | 2026-11-29 |
+| Q021 | 脚本加的头为什么在 Headers 标签页看不到 | 2026-11-29 |

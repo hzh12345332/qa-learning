@@ -37,3 +37,8 @@ week*/**/data/tmp_*.txt
 # pytest --junitxml 生成；week06 起统一放 reports/
 report.xml
 reports/
+
+# ---- SQLite 数据库文件（运行时产物，不进仓库）----
+*.db
+*.db-journal
+*.sqlite

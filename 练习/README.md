@@ -43,6 +43,8 @@
 | 11/26 | Shell | 从 pytest 输出统计每个函数的参数组数 | ✅ | `[^]]` 里"第一个 `]` 是字面量"看不懂 → 改用 `[^ ]*`；`[ "total" -eq 0 ]` 少了 `$` → `integer expected` |
 | 11/27 | SQL | 用一条 SQL 复刻 pytest 结尾行（CTE 造数据） | ✅ | 一开始写了三条独立 SELECT，不知道聚合函数吃的是"逐行表达式"不是子查询；`SUM(CASE WHEN ...)` 才对 |
 | 11/28 | 断言 | 给 `check_fields` 加"多余字段"检查 | ✅ | 新检查塞进旧的 xfail 用例末尾 → 前面的 `check_fields` 先挂，新函数永远跑不到；**必须单独一条用例** |
+| 11/30 | Shell | 项目 1 串跑 test/prod 两环境（`run_all.sh`） | ✅ | 直接敲 `run_all.sh` 报 `command not found`（PATH 不含 `.`，要 `./` 或 `bash x.sh`）；接了管道后 `$?` 拿到的是管道末端的退出码，不是 pytest 的 |
+| 12/01 | SQL | 从用例矩阵查「没有非法类的接口」 | ✅ | 先用 `WHERE kind='非法'`，结果把「没有非法」的接口整组删掉了 —— 必须 `HAVING` + `SUM(CASE WHEN)`（WHERE 筛行，HAVING 筛组） |
 
 > 状态：⬜ 未做 / 🔁 做过但卡 / ✅ 写完且能跑
 

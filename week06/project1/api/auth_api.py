@@ -8,6 +8,6 @@ class AuthApi:
         return self.client.post("/auth/login",
                                 json={"username": username, "password": password})
 
-    def me(self, token):
-        return self.client.get("/auth/me",
-                               headers={"Authorization": "Bearer " + token})
+    def me(self, token=None):
+        headers = {"Authorization": "Bearer " + token} if token else {}
+        return self.client.get("/auth/me", headers=headers)

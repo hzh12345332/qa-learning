@@ -1,0 +1,5 @@
+case,username,password,expect_status,expect_msg
+wrong-password,emilys,wrong,400,Invalid credentials
+no-such-user,nobody,whatever,400,Invalid credentials
+missing-password,emilys,,400,Username and password required
+empty-both,,,400,Username and password required

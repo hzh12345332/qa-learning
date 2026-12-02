@@ -5,6 +5,8 @@ import pytest
 
 from utils.api_client import ApiClient
 
+import allure
+
 HERE = pathlib.Path(__file__).parent       # 本文件所在目录 = week06/project1
 
 
@@ -52,4 +54,10 @@ def pytest_runtest_makereport(item, call):
     if rep.failed:
         trace = getattr(item, "_trace", None)
         if trace is not None:
-            rep.sections.append(("请求快照", "\n".join(trace) or "（这次没发出请求）"))
+            snapshot = "\n".join(trace) or "（这次没发出请求）"
+            rep.sections.append(("请求快照", snapshot))
+            allure.attach(                        # ← 新增：同时挂进报告
+                snapshot,
+                name="请求快照",
+                attachment_type=allure.attachment_type.TEXT,
+            )

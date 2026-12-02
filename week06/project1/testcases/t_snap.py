@@ -1,7 +1,9 @@
 from api.auth_api import AuthApi
 from utils.asserts import check_fields, check_json, check_status
 
+import allure
 
+@allure.title("要一个不存在的字段")
 def test_snap_demo(client):
     """故意挂：要一个不存在的字段"""
     r = AuthApi(client).login("emilys", "emilyspass")

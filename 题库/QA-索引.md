@@ -96,6 +96,9 @@
 | Q071 | 测试用例的输入空间分哪五类，为什么每类至少一条 | 正常/边界/非法/缺参/无权限；每类对应一种独立失败原因，缺一类就有一类 bug 永远发现不了 | day36 | 🔁 |
 | Q072 | parametrize 的三要素和 ids 的作用 | 参数名 + 数据列表 + ids；ids 让报告里的用例名回答「这是什么情况」而不是「数据长什么样」 | day36 | 🔁 |
 | Q073 | 为什么边界值必须先实测再写断言 | 文档没写清、直觉常错（limit=0 实测返回全部 194 条）；按直觉写就是写一条必然挂的用例 | day36 | 🔁 |
+| Q074 | Allure 的三个零件各是什么，缺一个会怎样 | JDK 跑 CLI / allure-commandline 渲 HTML / allure-pytest 写 JSON；缺插件时 --alluredir 不报错但目录为空 | day37 | 🔁 |
+| Q075 | allure serve 和 allure generate 的区别，M2 要哪个 | serve 起临时服务看，关掉就没；generate 产静态目录可交付。M2 要 generate | day37 | 🔁 |
+| Q076 | M2 的三条命令是哪三条，各自失败说明什么 | pip install -r / pytest --alluredir / allure generate；分别对应依赖、环境、CLI 三层问题 | day37 | 🔁 |
 
 ## 归档区（连续三次 ✅，不再复习）
 

@@ -99,6 +99,9 @@
 | Q074 | Allure 的三个零件各是什么，缺一个会怎样 | JDK 跑 CLI / allure-commandline 渲 HTML / allure-pytest 写 JSON；缺插件时 --alluredir 不报错但目录为空 | day37 | 🔁 |
 | Q075 | allure serve 和 allure generate 的区别，M2 要哪个 | serve 起临时服务看，关掉就没；generate 产静态目录可交付。M2 要 generate | day37 | 🔁 |
 | Q076 | M2 的三条命令是哪三条，各自失败说明什么 | pip install -r / pytest --alluredir / allure generate；分别对应依赖、环境、CLI 三层问题 | day37 | 🔁 |
+| Q077 | Playwright 的 locator 和 Selenium 的 find_element 在"什么时候找元素"上有什么区别 | Selenium 先取节点存着（重渲染就失效），Playwright 只存查询条件、用时现查 → 所以不用 sleep | day38 §2.1 | ✅ |
+| Q078 | 6 个同名按钮直接 click 会怎样，三种解法哪种优先 | 报 strict mode violation；nth（靠位置）< filter（靠内容）< 唯一命名（首选） | day38 §4.2 | ✅ |
+| Q079 | 同事让你用 XPath 硬扛哈希 class，你怎么回答 | 不硬扛，提需求让开发加 data-test —— 这是协作问题不是技术问题 | day38 §5.4 | ✅ |
 
 ## 归档区（连续三次 ✅，不再复习）
 

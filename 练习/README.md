@@ -45,6 +45,7 @@
 | 11/28 | 断言 | 给 `check_fields` 加"多余字段"检查 | ✅ | 新检查塞进旧的 xfail 用例末尾 → 前面的 `check_fields` 先挂，新函数永远跑不到；**必须单独一条用例** |
 | 11/30 | Shell | 项目 1 串跑 test/prod 两环境（`run_all.sh`） | ✅ | 直接敲 `run_all.sh` 报 `command not found`（PATH 不含 `.`，要 `./` 或 `bash x.sh`）；接了管道后 `$?` 拿到的是管道末端的退出码，不是 pytest 的 |
 | 12/01 | SQL | 从用例矩阵查「没有非法类的接口」 | ✅ | 先用 `WHERE kind='非法'`，结果把「没有非法」的接口整组删掉了 —— 必须 `HAVING` + `SUM(CASE WHEN)`（WHERE 筛行，HAVING 筛组） |
+| 12/02 | 断言 | 把覆盖矩阵变成一条自动断言（`data/coverage.csv` + `testcases/test_coverage.py`） | ✅ | 手填 CSV 时把**查询参数当成路径段**，造出 3 个不存在的接口（`/products/{limit}`、`/products/{skip}`、`/products/search/{q}`），`/products/99999` 也没写成 `{id}` → 8 个"接口"里只有 5 个是真的。**断言全绿也抓不到**（它只读 `kind`）—— 机器守规则，人守语义 |
 
 > 状态：⬜ 未做 / 🔁 做过但卡 / ✅ 写完且能跑
 

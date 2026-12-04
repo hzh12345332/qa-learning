@@ -48,7 +48,7 @@
 | 11/30 | Shell | 项目 1 串跑 test/prod 两环境（`run_all.sh`） | ✅ | 直接敲 `run_all.sh` 报 `command not found`（PATH 不含 `.`，要 `./` 或 `bash x.sh`）；接了管道后 `$?` 拿到的是管道末端的退出码，不是 pytest 的 |
 | 12/01 | SQL | 从用例矩阵查「没有非法类的接口」 | ✅ | 先用 `WHERE kind='非法'`，结果把「没有非法」的接口整组删掉了 —— 必须 `HAVING` + `SUM(CASE WHEN)`（WHERE 筛行，HAVING 筛组） |
 | 12/02 | 断言 | 把覆盖矩阵变成一条自动断言（`data/coverage.csv` + `testcases/test_coverage.py`） | ✅ | 手填 CSV 时把**查询参数当成路径段**，造出 3 个不存在的接口（`/products/{limit}`、`/products/{skip}`、`/products/search/{q}`），`/products/99999` 也没写成 `{id}` → 8 个"接口"里只有 5 个是真的。**断言全绿也抓不到**（它只读 `kind`）—— 机器守规则，人守语义 |
-| 12/03 | 定位 | 给 `04_sauce_cases.py` 里的 6 个元素各写 2 个候选定位器，标一句"哪个更稳" | ⬜ **12/04 早上 15 分钟做** | |
+| 12/03 | 定位 | 给 `04_sauce_cases.py` 里的 6 个元素各写 2 个候选定位器，标一句"哪个更稳" | ✅ | `get_by_test_id` 忘了 `set_test_id_attribute("data-test")` → 永远 0，和"空车不渲染"叠成同一个 0；**"0 个"必须能说出为什么是 0** |
 
 > 状态：⬜ 未做 / 🔁 做过但卡 / ✅ 写完且能跑
 

@@ -38,6 +38,10 @@ week*/**/data/tmp_*.txt
 report.xml
 reports/
 
+# ---- Playwright trace（每次跑都变，几百 KB 二进制；要留证据就贴截图）----
+week*/**/trace*.zip
+trace*.zip
+
 # ---- SQLite 数据库文件（运行时产物，不进仓库）----
 *.db
 *.db-journal

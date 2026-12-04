@@ -145,13 +145,14 @@ git status -sb
 
 > 手动更新，别让它过期。
 
-- 最后更新：**2026-12-03**
-- 当前：**Day 38 完成 ✅ —— 项目 2 开工（Playwright 定位）** —— `week06/day38/README.md`
-  - 数据：笔记 289 行 / `practice/` **5 个脚本** / saucedemo **3 条用例全过** / 题库 **85 条**（+3：Q077–Q079）/ 自检 10 题 **10/10**
-  - 今天搞清：`browser`/`context`/`page` 三层 · **locator 是懒的**（所以不用 sleep）· 8 种定位按「问题」分（一个元素最多 6 处）· `get_by_label` 只认三样 · **strict 秒报** vs 找不到等 30s · `set_test_id_attribute` 前后 **0 → 1** · 第 9 种 = 找开发加 `data-test` · **DOM ≠ HTML 源码** · URL 断言别用通配符
-  - 补完 12/02 加练：`data/coverage.csv` 18 行 + `test_coverage.py`（删「无权限」会变红并点名）
-  - 遗留：① **12/04 早上 15 分钟做 12/03 的加练**（6 个元素各 2 个候选定位器）；② **12/04 只有半天（3 h）**；③ M2「真·新机器联网装依赖」周六 12/05 自跑；④ 待办池：`flaky_detect` + `probe.py`
-- 下一项：**12/04 周五** Day 39 —— **等待策略 + 截图 + trace**（重排表 #22 第 **2/2** 天，半天 3 h）
+- 最后更新：**2026-12-04**
+- 当前：**Day 39 完成 ✅ —— 等待策略 + trace 取证（项目 2 前置知识收工）** —— `week06/day39/README.md`
+  - 数据：笔记 168 行 / 题库 **88 条**（+3：Q080–Q082）/ 自检 10 题 **10/10** / 硬等实测 **5 组数据**
+  - 今天搞清：三层等待（自动 30s / `expect` **5s** / 显式）+ 五项检查 · **`performance_glitch_user` 是 CPU 忙等阻塞主线程** · 硬等耗时 = max(你睡的, 页面忙的) · **两种「0 个」是两种失败** · 超时定性四类（放大 timeout → 看 trace → 重跑）· 截图 vs trace 分工 · trace 的 `Log` 面板直接写 `resolved to N elements` · 第三方噪音（backtrace 401）判据=先看域名
+  - 顺手修：`.gitignore` 补 `week*/**/trace*.zip`（原本 628 KB 的 trace 会被提交）
+  - 遗留：① **12/05 早上 15 分钟做 12/04 加练**（从 trace 里读「失败前三问」）；② M2「真·新机器联网装依赖」12/05 自跑；③ 待办池：`flaky_detect` + `probe.py`（12/05 缓冲日结清）
+- 下一项：**12/05 周六** —— **缓冲 / 补漏日（6 h）**：M2 真机自跑 → `flaky_detect` 量化 → `probe.py`（可砍）
+
 
 ### 已交付
 

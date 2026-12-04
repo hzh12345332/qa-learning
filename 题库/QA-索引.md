@@ -102,6 +102,9 @@
 | Q077 | Playwright 的 locator 和 Selenium 的 find_element 在"什么时候找元素"上有什么区别 | Selenium 先取节点存着（重渲染就失效），Playwright 只存查询条件、用时现查 → 所以不用 sleep | day38 §2.1 | ✅ |
 | Q078 | 6 个同名按钮直接 click 会怎样，三种解法哪种优先 | 报 strict mode violation；nth（靠位置）< filter（靠内容）< 唯一命名（首选） | day38 §4.2 | ✅ |
 | Q079 | 同事让你用 XPath 硬扛哈希 class，你怎么回答 | 不硬扛，提需求让开发加 data-test —— 这是协作问题不是技术问题 | day38 §5.4 | ✅ |
+| Q080 | Playwright 的自动等待在 click() 之前会检查哪五项？其中哪一项是 Selenium 时代"点了没反应/点偏"的主要来源？ | 检查 `Visible`，`Stable`，`Receives Events`，`Enabled`，`Editable`。其中 `Stable` 是Selenium 时代"点了没反应/点偏"的主要来源 | day39 §1.2 | ✅ |
+| Q081 | wait_for_timeout(3000) 和 expect(...).to_have_count(6) 等的分别是什么？为什么前者在 CI 上尤其不可靠？ | wait_for_timeout(3000)等的是时间，expect(...).to_have_count(6)等的是条件。CI 机器更慢、还要跑并发，你猜的秒数在 CI 上会被打破；expect 等条件，慢多少只是多等一会儿，不会假失败。 | day39 | 🔁 |
+| Q082 | 线上 CI 报了一条 TimeoutError，本地重跑通过。你要做的第一件事是什么？trace 能帮你回答哪些截图回答不了的问题？ | 第一件事是**定性** —— 放大 timeout 重跑 / 看 trace / 重跑 3–5 次，判断属于「假失败 · flaky · 真缺陷 · 用例写错」哪一类，**而不是先去改代码或加大 retries**。查看 trace。trace 可以答"为什么会变成这样" | day39 | 🔁 |
 
 ## 归档区（连续三次 ✅，不再复习）
 

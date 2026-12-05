@@ -4,7 +4,7 @@
 
 - 测 DummyJSON 的接口自动化框架
 - 六层分层
-- 18 条用例
+- 19 条用例
 - 被测系统地址：`https://dummyjson.com`
 - 为什么这么分层：六层 = 配置/工具/接口/数据/用例/产物
 
@@ -37,10 +37,10 @@ python -m pytest --alluredir=reports/allure-results     # ② 跑用例
 **期望输出：**
 
 ```text
-18 passed in 30.29s
+19 passed in 28.37s
 ```
 
-- 如果不是`18` 说明有用例漏了，需要检查用例脚本
+- 如果不是`19` 说明有用例漏了，需要检查用例脚本
 
 **③ 出报告：**
 
@@ -89,3 +89,10 @@ Report successfully generated to reports\allure-report
 2. limit=0 行为是实测的
 3. 数据可能变。数据改变会导致用例莫名报错。
 4. 用例依赖公网 API，网络抖动会导致偶发失败。跑失败先重跑一次；连续失败才是真问题。
+
+### 实测数据（2026-12-05 稳定性验证）
+
+- 本机连跑 5 轮 95 条次全过；助手独立跑 5 轮时 1 次失败（`test_product_detail[id=0]`，`requests.exceptions.*`），单条重跑 3 次全过。
+- 判定：**环境型 flaky（公网依赖），非用例缺陷**。12/02 也有一次（`test_product_not_found`，同类异常）。
+- 注意：95 条次 0 失败在 1% 故障率下也有约 38% 概率发生 → **全绿不能证明「不受网络影响」**。
+- 复现：`for i in 1 2 3 4 5; do python -m pytest -q 2>&1 | tail -1; done`

@@ -242,8 +242,6 @@ Requirement already satisfied: pytest==9.2.0 ...
 Requirement already satisfied: allure-pytest==2.16.2 ...
 ```
 
-> 周六 12/05 自跑一遍替换此段
-
 - 第 ⑤ 步：
 
 ```text
@@ -267,6 +265,9 @@ index.html 存在: yes
 | 新机器（clone 出来的干净副本） | 5 个关键文件都在 | ✅ |
 | 3 条命令 | ④⑤⑥ 逐条成功，没有第四条 | ✅ |
 | 出 Allure 报告 | index.html 存在、2.2 MB | ✅ |
+
+> （2026-12-05 更新）本段是 12/02 用 `--no-index`（走本地缓存/全局已装）的记录，**保留原样不改**；
+> 12/05 已用 venv 空环境 + 真联网复跑通过，见 `week06/day40/README.md`。
 
 ### 5.4 README 六段（贴目录/结构）
 

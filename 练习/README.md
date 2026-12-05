@@ -49,6 +49,7 @@
 | 12/01 | SQL | 从用例矩阵查「没有非法类的接口」 | ✅ | 先用 `WHERE kind='非法'`，结果把「没有非法」的接口整组删掉了 —— 必须 `HAVING` + `SUM(CASE WHEN)`（WHERE 筛行，HAVING 筛组） |
 | 12/02 | 断言 | 把覆盖矩阵变成一条自动断言（`data/coverage.csv` + `testcases/test_coverage.py`） | ✅ | 手填 CSV 时把**查询参数当成路径段**，造出 3 个不存在的接口（`/products/{limit}`、`/products/{skip}`、`/products/search/{q}`），`/products/99999` 也没写成 `{id}` → 8 个"接口"里只有 5 个是真的。**断言全绿也抓不到**（它只读 `kind`）—— 机器守规则，人守语义 |
 | 12/03 | 定位 | 给 `04_sauce_cases.py` 里的 6 个元素各写 2 个候选定位器，标一句"哪个更稳" | ✅ | `get_by_test_id` 忘了 `set_test_id_attribute("data-test")` → 永远 0，和"空车不渲染"叠成同一个 0；**"0 个"必须能说出为什么是 0** |
+| 12/04 | trace | 从 `trace.zip` 里读「失败前三问」（动作 / 前一个成功动作 / 当时几个） | ✅ | 把**定位器**和**断言**混为一谈：`locator(...)` 是定位器，`to_have_count(99)` 是断言，99 是期望值 —— 以后 Page Object 里定位器归页对象、期望值归用例 |
 
 > 状态：⬜ 未做 / 🔁 做过但卡 / ✅ 写完且能跑
 

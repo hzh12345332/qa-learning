@@ -15,7 +15,7 @@ def browser():
         b.close()
 
 
-@pytest.fixture
+@pytest.fixture()
 def page(browser):
     ctx = browser.new_context()
     page = ctx.new_page()

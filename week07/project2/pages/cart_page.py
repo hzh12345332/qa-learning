@@ -22,3 +22,10 @@ class CartPage(BasePage):
     def continue_shopping(self):
         self.click(self.CONTINUE)
         return self
+
+    def badge(self):
+        return self.loc('[data-test="shopping-cart-badge"]')
+
+    def remove(self, slug):
+        self.click(f'[data-test="remove-{slug}"]')
+        return self

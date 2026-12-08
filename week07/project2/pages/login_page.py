@@ -18,5 +18,9 @@ class LoginPage(BasePage):
         self.click(self.LOGIN_BTN)
         return self
 
-    def error_text(self):
-        return self.text_of(self.ERROR)
+    # —— 元素：返回 locator，交给测试 expect（自动重试）——
+    def error(self):
+        return self.loc(self.ERROR)
+
+    def login_button(self):
+        return self.loc(self.LOGIN_BTN)

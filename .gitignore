@@ -46,3 +46,4 @@ trace*.zip
 *.db
 *.db-journal
 *.sqlite
+week*/**/report/screenshots/

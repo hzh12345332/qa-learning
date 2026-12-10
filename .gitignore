@@ -47,3 +47,5 @@ trace*.zip
 *.db-journal
 *.sqlite
 week*/**/report/screenshots/
+week*/**/*.jtl
+week*/**/jmeter.log

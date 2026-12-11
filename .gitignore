@@ -49,3 +49,4 @@ trace*.zip
 week*/**/report/screenshots/
 week*/**/*.jtl
 week*/**/jmeter.log
+week*/**/report_html/

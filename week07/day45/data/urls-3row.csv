@@ -1,0 +1,4 @@
+domain,path
+47.119.188.156,/api/ping
+47.119.188.156,/api/nope
+10.255.255.1,/api/ping

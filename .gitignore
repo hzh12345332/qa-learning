@@ -50,3 +50,7 @@ week*/**/report/screenshots/
 week*/**/*.jtl
 week*/**/jmeter.log
 week*/**/report_html/
+
+# ---- 临时 venv（跑验证时的空环境，跑完删）----
+.venv*/
+venv*/

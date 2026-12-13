@@ -77,3 +77,36 @@ grep -rnE '[A-Z][a-zA-Z]+Page\.' tests/
 
 - **6 条用例**，覆盖 5 条核心流程 + 移除
 - **失败自动截图** + **超时自动重试**（`--reruns`）
+
+## 七、复验记录
+
+**2026-12-13｜空环境复验**（项目 1 是 12/05 真机复验，项目 2 是 12/13 补做）
+
+```bash
+python -m venv .venv-check
+source .venv-check/Scripts/activate      # Git Bash 是 Scripts，不是 bin
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+python -m pytest -q
+
+# 跑完清理
+deactivate
+rm -rf .venv-check
+```
+
+```text
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\work\qa-learning\week07\project2
+configfile: pytest.ini
+plugins: allure-pytest-2.16.2, rerunfailures-16.7
+collected 6 items
+
+tests\test_flows.py .....
+tests\test_remove.py .
+6 passed in 16.13s
+```
+
+> **venv 跑完即删**（`.gitignore` 已挡 `.venv*/`）。
+> **证据是这段输出，不是那个目录** —— 目录只是 `requirements.txt` 装出来的几百 MB 副本，
+> 真正要留的是「从零装依赖 → 6 passed」这条轨迹。
+

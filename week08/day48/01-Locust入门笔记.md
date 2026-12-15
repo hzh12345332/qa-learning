@@ -96,6 +96,19 @@ done
 - 差别在量：Locust 的 gevent 协程调度在用户多时开销更明显 —— 所以 Median 涨得快
 - （这个解释目前是推测）
 
+**线程 vs 协程（推测的根源）：**
+
+| | 线程（JMeter） | 协程（Locust / gevent） |
+|---|---|---|
+| 谁调度 | OS 内核 | 用户态 event loop |
+| 切换成本 | 高（微秒级、进内核） | 低（函数调用级） |
+| 内存 | 每线程 1–8 MB | 每协程几 KB |
+| 并发量 | 几千 | 几万 |
+| CPU 用几核 | **多核** | **单进程 = 1 个 Python 线程 = 1 核** |
+
+> **推测**：Locust 的 100 个协程挤在 1 个核上 → 每个协程等 CPU 的时间变长 → Median 涨、RPS 低 9%。
+> **怎么验证**：跑 100 用户时看 Locust 进程的 CPU —— 若「单核 100%、总 CPU 只有 1/N」就坐实。
+
 ### 3.5 如果 `JMeter`和`Locust`差距过大，如何排查
 
 | 差得远 | 查什么 |
@@ -144,6 +157,8 @@ done
 - 默认（不用 with）：4xx/5xx 自动算失败
 - 内容断言：`with self.client.get(..., catch_response=True) as r:` + `r.failure()`
 - **裸 assert → exceptions.csv，Failure Count 仍是 0**
+- **`catch_response=True` + 裸 assert → `Request Count` 变成 0**（实测 232 次 assert，stats 里一条都没记）—— 比进 exceptions 更糟
+- **默认只查 4xx/5xx，不是「等于 200」** —— 201/204/301/302 默认也算成功；要严格 200 要自己写 `if r.status_code != 200: r.failure(...)`
 
 > 还没搞懂：Locust 的 Median 为什么涨得比 JMeter 快，还没验证
 

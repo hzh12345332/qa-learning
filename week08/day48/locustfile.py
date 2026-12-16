@@ -7,4 +7,8 @@ class PingUser(HttpUser):
 
     @task
     def ping(self):
-        self.client.get("/api/ping")
+        with self.client.get("/api/ping", catch_response=True) as r:
+            if r.status_code != 200:
+                r.failure(f"status={r.status_code}")
+            elif r.text.strip() != '{"ok":true}':
+                r.failure(f"body={r.text[:50]}")

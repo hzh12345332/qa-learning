@@ -129,6 +129,9 @@
 | Q104 | Locust 的 wait_time 不设会怎样？为什么要设成 constant(0)？ | 不设置会有默认有1-2秒等待时间，会导致TPS偏离较多。因为设成 constant(0) 可以让每个虚拟用户不等待，立刻发下一个请求。 | day48 | ✅ |
 | Q105 | JMeter 的 p50 在 Locust 的 CSV 里叫什么？Requests/s 对应什么？ | 叫`Median Response Time`，Requests/s 对应`TPS` | day48 | ✅ |
 | Q106 | 换成 Locust 之后，为什么 TPS 还是 1880 左右？ | 因为换工具不会改变环境属性。瓶颈是环境的属性，不是工具的属性 | day48 | ✅ |
+| Q107 | 镜像和容器是什么关系？docker stop 和 docker rm 差在哪？ | 镜像是模板、容器是实例；实例创建后就绑死那个镜像 ID。stop = 停止容器：进程停了、端口释放，但容器和可写层还在（docker ps -a 看得见）；rm = 连容器带可写层删掉 | day49 | 🔁 |
+| Q108 | Dockerfile 的 EXPOSE 8000 和 docker run -p 8081:8000 分别做什么？少一个会怎样？ | Dockerfile 的 EXPOSE 8000 是声明我监听 8000 端口，docker run -p 8081:8000 是把宿主机的 8081 接进来。少 -p → 访问不到；少 EXPOSE → 不影响。 | day49 | 🔁 |
+| Q109 | 为什么数据库数据不能直接放在容器里？数据卷怎么解决？ | 直接放在容器里会出现因为容器被删或者被重建而丢失数据。数据卷是生命周期是独立于容器的。 | day49 | 🔁 |
 
 ## 归档区（连续三次 ✅，不再复习）
 

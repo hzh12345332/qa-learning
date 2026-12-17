@@ -151,16 +151,16 @@ git status -sb
 
 > 手动更新，别让它过期。
 
-- 最后更新：**2026-12-16**
-- 当前：**Day 49 完成 ✅ —— Docker 基础：镜像 / 容器 / 数据卷（#27 第 1/2 天）** —— `week08/day49/`
-  - 产出：**`app.py` + `Dockerfile` + `01-Docker基础笔记.md`（512 行）**；Docker 装在云服务器（Ubuntu 22.04）
-  - 跑通：hello-world → nginx（`-p 8081:80`）→ 自建 `ping-app:day49`（`curl` 出 `{"ok": true, "path": "/api/ping"}`）
-  - 数据卷：bind mount 改文件**即时生效**；named volume `appdata` 容器删了 `a.txt` 还在
-  - 关键：**镜像 = 只读模板 / 容器 = 实例 + 可写层**；`EXPOSE` 只是声明；容器 = 共享宿主内核的隔离进程（不是虚拟机）
-  - 踩坑：Ubuntu `docker.io` 不自带 buildx（legacy builder）；`stop` 后**端口释放**；`prune` 不带 `-a` 不清带 tag 的未用镜像、`--volumes` 只删匿名卷
-  - 问答 5 题：**3 对 2 半对**（Q3 / Q5 半对）
-  - 遗留：① 待提交（day48 locustfile 加练 + day49 + 题库）；② 12/17 加练：验证镜像不可变
-- 下一项：**12/17 周四 Day 50** —— **Docker 续 + compose**（重排表 **#27 第 2 天 + #28**）
+- 最后更新：**2026-12-17**
+- 当前：**Day 50 完成 ✅ —— Docker 续 + compose（#27 第 2/2 天 + #28）** —— `week08/day50/`
+  - 产出：**`week06/project1/Dockerfile` + `.dockerignore`；`week08/day49/docker-compose.yml` + `nginx.conf`；`week08/day50/01-Docker与Compose笔记.md`（374 行）**
+  - 项目 1 镜像：`docker run --rm project1-tests:day50` → **19 passed in 19.10s**；改测试文件 rebuild → `RUN pip install` **CACHED**
+  - compose：app（`build: .`）+ web（`nginx:alpine` 8084:80 挂 `nginx.conf`，`depends_on: app`）；`curl :8084/api/ping` → `{"ok": true, "path": "/api/ping"}`；服务名 DNS 通
+  - 关键：**Dockerfile = 一个服务怎么装，compose = 一组服务怎么一起跑（声明式）**；`expose` 只是声明、`ports` 才发布；`depends_on` 只保顺序不保 ready
+  - 踩坑：`COPY . .` 放前面会让 `RUN pip install` 重跑；`.dockerignore` 隐藏文件 `scp *` 传不上；`down` 不删镜像/卷（`-v` 才删卷）；`RUN` 构建时执行不能用来跑测试
+  - 问答 5 题：**3 对 2 半对**（Q2 / Q5 ⚠️）
+  - 遗留：① 12/18 加练：healthcheck + `service_healthy`；② 12/18 Jenkins 前先加 swap
+- 下一项：**12/18 周五 Day 51** —— **Jenkins 安装 + pipeline 基础**（重排表 **#29**，困难）
 
 
 ### 已交付

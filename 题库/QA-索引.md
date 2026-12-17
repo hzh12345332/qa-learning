@@ -132,6 +132,9 @@
 | Q107 | 镜像和容器是什么关系？docker stop 和 docker rm 差在哪？ | 镜像是模板、容器是实例；实例创建后就绑死那个镜像 ID。stop = 停止容器：进程停了、端口释放，但容器和可写层还在（docker ps -a 看得见）；rm = 连容器带可写层删掉 | day49 | 🔁 |
 | Q108 | Dockerfile 的 EXPOSE 8000 和 docker run -p 8081:8000 分别做什么？少一个会怎样？ | Dockerfile 的 EXPOSE 8000 是声明我监听 8000 端口，docker run -p 8081:8000 是把宿主机的 8081 接进来。少 -p → 访问不到；少 EXPOSE → 不影响。 | day49 | 🔁 |
 | Q109 | 为什么数据库数据不能直接放在容器里？数据卷怎么解决？ | 直接放在容器里会出现因为容器被删或者被重建而丢失数据。数据卷是生命周期是独立于容器的。 | day49 | 🔁 |
+| Q110 | Dockerfile 里为什么 COPY requirements.txt . 要放在 RUN pip install 前面？COPY . . 放前面会怎样？ | 把依赖和项目分开，进行逐层缓存。放在前面会导致代码变化，COPY . . 之后的层都会重跑（RUN pip install 也重跑）；前面的 FROM、WORKDIR 还是 CACHED | day50 | 🔁 |
+| Q111 | compose 文件里 `proxy_pass http://app:8000` 的 app 是什么？depends_on 能保证 nginx 一定拿到 200 吗？ | app 指的是compose 里的服务名，服务名 = 同一网络里的 DNS 名。不能保证，depends_on 只负责先开，如果开完之后有延迟 depends_on 保证不了能返回 200 | day50 | 🔁 |
+| Q112 | docker compose up -d --build 和 docker compose down 分别做了什么？down 不删什么？ | `docker compose up -d --build` 先 build 再起，`docker compose down` 先停再删容器最后删网络。不删镜像和数据卷。 | day50 | ✅ |
 
 ## 归档区（连续三次 ✅，不再复习）
 

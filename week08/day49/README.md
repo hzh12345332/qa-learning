@@ -70,13 +70,15 @@ curl http://127.0.0.1:8081/api/ping
 
 **验证「镜像不可变」**——容器里写个文件，看 stop/start 和 rm 重跑有什么不同（见 Day49 手册 §12）。
 
-- [ ] `docker run -d --name immut -p 8083:8000 ping-app:day49`
-- [ ] `docker exec immut sh -c "echo hi > /app/mark.txt"`
-- [ ] ① `docker stop immut && docker start immut` → 文件**还在**（同一个容器，可写层还在）
-- [ ] ② `docker rm -f immut` + 用同一镜像新起容器 → 文件**没了**（新容器从镜像重新来）
-- [ ] 能说出「为什么数据库必须挂卷」
+- [x] `docker run -d --name immut -p 8083:8000 ping-app:day49`
+- [x] `docker exec immut sh -c "echo hi > /app/mark.txt"`
+- [x] ① `docker stop immut && docker start immut` → 文件**还在**（同一个容器，可写层还在）
+- [x] ② `docker rm -f immut` + 用同一镜像新起容器 → 文件**没了**（新容器从镜像重新来）
+- [x] 能说出「为什么数据库必须挂卷」
 
-> 今天笔记 §5.1 已用 `ping` / `ping2` 做过同一组实验；明早换 `immut` 名字再走一遍 + 说清为什么。
+> **实测（12/17 早上）**：`hi,12.17` 在 stop/start 后还在；`rm -f` 后新容器 `immut2` 的 `/app` 只剩 `app.py`。可写层和容器同生共死 —— 数据要活得比容器久，就得挂卷。
+>
+> 今天笔记 §5.1 已用 `ping` / `ping2` 做过同一组实验。
 
 ## 明天（12/17 周四，Day 50）
 

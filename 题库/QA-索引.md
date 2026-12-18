@@ -135,6 +135,9 @@
 | Q110 | Dockerfile 里为什么 COPY requirements.txt . 要放在 RUN pip install 前面？COPY . . 放前面会怎样？ | 把依赖和项目分开，进行逐层缓存。放在前面会导致代码变化，COPY . . 之后的层都会重跑（RUN pip install 也重跑）；前面的 FROM、WORKDIR 还是 CACHED | day50 | 🔁 |
 | Q111 | compose 文件里 `proxy_pass http://app:8000` 的 app 是什么？depends_on 能保证 nginx 一定拿到 200 吗？ | app 指的是compose 里的服务名，服务名 = 同一网络里的 DNS 名。不能保证，depends_on 只负责先开，如果开完之后有延迟 depends_on 保证不了能返回 200 | day50 | 🔁 |
 | Q112 | docker compose up -d --build 和 docker compose down 分别做了什么？down 不删什么？ | `docker compose up -d --build` 先 build 再起，`docker compose down` 先停再删容器最后删网络。不删镜像和数据卷。 | day50 | ✅ |
+| Q113 | Jenkins 服务 active、8080 也在监听，但浏览器打不开 —— 可能是什么原因？怎么解决（至少两种办法）？ | 访问路径：阿里云安全组没开 8080，所以 Windows 浏览器访问 `http://公网IP:8080`不通。两种办法：① SSH 隧道 ssh -N -L 8080:127.0.0.1:8080 qa + 浏览器 `http://localhost:8080`（推荐）；② 阿里云控制台开安全组 8080（不推荐长期暴露）。 | day51 | ⬜ |
+| Q114 | ssh -N -L 8080:127.0.0.1:8080 qa 里两个 8080 分别是谁的端口？-N 是什么？ | 前面的是本地端口，后面的是目标端口。-N是不执行远程命令 | day51 | ✅ |
+| Q115 | Freestyle 和 Pipeline 的区别？为什么 Pipeline 的配置能进 Git？ | Freestyle 的配置是在 UI 界面点，Pipeline 的配置是写在代码里。因为 Pipeline 的配置是写在代码里，可以放进文件被上传到 Git | day51 | ✅ |
 
 ## 归档区（连续三次 ✅，不再复习）
 

@@ -151,16 +151,17 @@ git status -sb
 
 > 手动更新，别让它过期。
 
-- 最后更新：**2026-12-17**
-- 当前：**Day 50 完成 ✅ —— Docker 续 + compose（#27 第 2/2 天 + #28）** —— `week08/day50/`
-  - 产出：**`week06/project1/Dockerfile` + `.dockerignore`；`week08/day49/docker-compose.yml` + `nginx.conf`；`week08/day50/01-Docker与Compose笔记.md`（374 行）**
-  - 项目 1 镜像：`docker run --rm project1-tests:day50` → **19 passed in 19.10s**；改测试文件 rebuild → `RUN pip install` **CACHED**
-  - compose：app（`build: .`）+ web（`nginx:alpine` 8084:80 挂 `nginx.conf`，`depends_on: app`）；`curl :8084/api/ping` → `{"ok": true, "path": "/api/ping"}`；服务名 DNS 通
-  - 关键：**Dockerfile = 一个服务怎么装，compose = 一组服务怎么一起跑（声明式）**；`expose` 只是声明、`ports` 才发布；`depends_on` 只保顺序不保 ready
-  - 踩坑：`COPY . .` 放前面会让 `RUN pip install` 重跑；`.dockerignore` 隐藏文件 `scp *` 传不上；`down` 不删镜像/卷（`-v` 才删卷）；`RUN` 构建时执行不能用来跑测试
-  - 问答 5 题：**3 对 2 半对**（Q2 / Q5 ⚠️）
-  - 遗留：① 12/18 加练：healthcheck + `service_healthy`；② 12/18 Jenkins 前先加 swap
-- 下一项：**12/18 周五 Day 51** —— **Jenkins 安装 + pipeline 基础**（重排表 **#29**，困难）
+- 最后更新：**2026-12-18**
+- 当前：**Day 51 完成 ✅ —— Jenkins 安装 + pipeline 基础（#29 第 1/2 天）** —— `week08/day51/`
+  - 产出：**`01-Jenkins安装与Pipeline笔记.md`（331 行）**；服务器 Jenkins **2.580.3**（active，94 插件）
+  - 安装：Java 21 + `pkg.jenkins.io`（**2026 新 key `jenkins.io-2026.key`**）→ `systemctl status jenkins` active / 8080 200
+  - 访问：SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开，不开公网）
+  - 任务：Freestyle `day51-hello`（whoami=jenkins）→ **Pipeline `day51-pipeline` 两个 stage 绿**（agent/stages/stage/steps/sh）
+  - 关键：Freestyle 点界面（不能进 Git）；Pipeline 写 Jenkinsfile（能进 Git）；每个 `sh` 是新 shell、cd 不延续；`sh` 非 0 → stage/构建失败
+  - 踩坑：Java 要自己装；旧 key 已换 2026；推荐插件下载慢（看 `.tmp` 大小在不在涨）；安全组 8080 未开用隧道
+  - 问答 5 题：**3 对 1 半对 1 错**（Q2 未答出 docker 组；Q4 半对）
+  - 遗留：① 12/19 加练：`post` + 故意 `exit 1`；② 12/19 pipeline 打通前先 `usermod -aG docker jenkins && systemctl restart jenkins`（Q2 的坑）
+- 下一项：**12/19 周六 Day 52** —— **Jenkins pipeline 打通**（重排表 **#29 第 2/2 天**）
 
 
 ### 已交付

@@ -68,9 +68,11 @@ ssh qa "cd ~/docker/day49 && docker compose down"
 
 **给 `app` 加 healthcheck，让 `web` 等 app「健康」了再起** —— 知道 `depends_on` 不够用（见 Day50 手册 §12）。
 
-- [ ] `week08/day49/docker-compose.yml` 给 app 加 `healthcheck:`、web 的 `depends_on` 改成 `app: condition: service_healthy`
-- [ ] `docker compose up -d --build` 后 `docker compose ps` 里 app 的 STATUS 看到 `(healthy)`
-- [ ] 能说出 `depends_on: - app` 和 `condition: service_healthy` 的区别
+- [x] `week08/day49/docker-compose.yml` 给 app 加 `healthcheck:`、web 的 `depends_on` 改成 `app: condition: service_healthy`
+- [x] `docker compose up -d --build` 后 `docker compose ps` 里 app 的 STATUS 看到 `(healthy)`
+- [x] 能说出 `depends_on: - app` 和 `condition: service_healthy` 的区别
+
+> **实测（12/18 早上）**：`up -d --build` 输出 `Container day49-app-1 Healthy 5.9s` → `Container day49-web-1 Started 6.0s`；`ps` 里 app `Up 20 seconds (healthy)`，web 比 app 晚约 6 秒起 —— `condition: service_healthy` 生效。
 
 ## 明天（12/18 周五，Day 51）
 

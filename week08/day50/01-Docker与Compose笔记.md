@@ -260,6 +260,32 @@ docker compose exec web wget -qO- http://app:8000/api/ping
 - 证明：服务名 app 在 web 容器里能解析
 - 如果 curl 8084 返回 502 Bad Gateway：app 还没起来 —— depends_on 只管「先起」，不管「ready」；等一下再 curl，或看 docker compose logs app。
 
+### 4.5 加练（12/18 早上）：healthcheck + service_healthy
+
+- 给 app 加 healthcheck:（4 个字段），给 web 的 depends_on 换成 app: condition: service_healthy
+
+**四个字段表：**
+
+| 字段 | 意思 |
+| --- | --- |
+| test | 在容器里执行的命令：退出码 0 = 健康，非 0 = 不健康。 ["CMD", ...] 是 exec 形式（不经过 shell）；["CMD-SHELL", ...] 才经过 shell |
+| interval | 每隔多久探测一次 |
+| timeout | 单次探测超时 |
+| retries | 连续失败几次判定 unhealthy |
+
+**退出码怎么来的：**
+
+- urlopen(...) 成功（2xx）→ 不抛异常 → Python 正常结束 → 退出码 0 → healthy；连不上或返回 4xx/5xx → 抛异常 → 退出码 1 → 不健康。127.0.0.1 指的是 app 容器自己（所以是 app 容器内自己能访问）
+
+**depends_on 两种写法对比：**
+
+- `- app`：先启动 `app` 然后立刻运行容器
+- `app: condition: service_healthy`：先启动 `app`，健康检查通过后运行容器
+
+**实测输出：**
+
+- Container day49-app-1 Healthy 5.9s → Container day49-web-1 Started 6.0s；ps 里 app 状态显示 (healthy)，web 比 app 晚约 6 秒启动
+
 ## 五、compose 命令 + 生命周期 + 坑
 
 ### 5.1 命令速查

@@ -1,0 +1,28 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('构建镜像') {
+            steps {
+                dir('week06/project1') {
+                    sh 'docker build -t project1-tests:jenkins .'
+                }
+            }
+        }
+        stage('跑测试') {
+            steps {
+                sh 'docker run --rm project1-tests:jenkins'
+            }
+        }
+        stage('出结果') {
+            steps {
+                echo '测试完成：19 passed 看 Console Output'
+            }
+        }
+    }
+
+    post {
+        success { echo '构建成功' }
+        failure { echo '构建失败' }
+    }
+}

@@ -61,10 +61,12 @@ ssh -N -L 8080:127.0.0.1:8080 qa
 
 **给 `day51-pipeline` 加 `post` 段，并故意让一个 stage 失败**（见 Day51 手册 §12）：
 
-- [ ] Script 加 `post { success { echo '...' } failure { echo '...' } }`，加一个 `stage('故意失败') { steps { sh 'exit 1' } }`
-- [ ] 构建 → 第二个 stage 变红 + Console 出现 `post: 构建失败`
-- [ ] 删掉故意失败的 stage 再构建 → 变绿 + `post: 构建成功`
-- [ ] 能说出 `sh 'exit 1'` 为什么让整条构建失败
+- [x] Script 加 `post { success { echo '...' } failure { echo '...' } }`，加一个 `stage('故意失败') { steps { sh 'exit 1' } }`
+- [x] 构建 → 第二个 stage 变红 + Console 出现 `post: 构建失败`
+- [x] 删掉故意失败的 stage 再构建 → 变绿 + `post: 构建成功`
+- [x] 能说出 `sh 'exit 1'` 为什么让整条构建失败
+
+> **实测（12/19 早上）**：加 `stage('故意失败')` 后构建 → Pipeline Overview 里 `故意失败` 红、`Post Actions` 绿；Console 有 `post: 构建失败`、`script returned exit code 1`、`Finished: FAILURE`。删掉后重新构建 → `Post Actions` 绿、`post: 构建成功`。`sh` 非 0 → stage 失败 → 后面的 stage 不跑，但 **post 仍执行**。
 
 ## 明天（12/19 周六，Day 52）
 

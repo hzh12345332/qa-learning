@@ -138,6 +138,9 @@
 | Q113 | Jenkins 服务 active、8080 也在监听，但浏览器打不开 —— 可能是什么原因？怎么解决（至少两种办法）？ | 访问路径：阿里云安全组没开 8080，所以 Windows 浏览器访问 `http://公网IP:8080`不通。两种办法：① SSH 隧道 ssh -N -L 8080:127.0.0.1:8080 qa + 浏览器 `http://localhost:8080`（推荐）；② 阿里云控制台开安全组 8080（不推荐长期暴露）。 | day51 | ⬜ |
 | Q114 | ssh -N -L 8080:127.0.0.1:8080 qa 里两个 8080 分别是谁的端口？-N 是什么？ | 前面的是本地端口，后面的是目标端口。-N是不执行远程命令 | day51 | ✅ |
 | Q115 | Freestyle 和 Pipeline 的区别？为什么 Pipeline 的配置能进 Git？ | Freestyle 的配置是在 UI 界面点，Pipeline 的配置是写在代码里。因为 Pipeline 的配置是写在代码里，可以放进文件被上传到 Git | day51 | ✅ |
+| Q116 | 为什么 usermod -aG docker jenkins 之后必须 systemctl restart jenkins 才生效？ | usermod 改的是用户组数据库，现在的 jenkins 还在拿着旧的用户组运行，重启才可以使用新用户组。 | day52 | ✅ |
+| Q117 | Pipeline script from SCM 里 Jenkins 怎么拿到 week06/project1/Jenkinsfile？workspace 里为什么已经有整个仓库？ | 把 project1 上传到 Git之后，再在 Script Path 设置地址。因为 Jenkins 先 clone 仓库、再读 Jenkinsfile | day52 | ✅ |
+| Q118 | Jenkinsfile 里为什么需要 dir('week06/project1') { ... }？不写会在哪个目录跑？ | 因为 `docker build ... .` 的 `.` 是当前目录 —— 不 dir 的话 . 是 workspace 根，根目录没有 Dockerfile → build 失败。不写会跑在 `/var/lib/jenkins/workspace/day52-project1` | day52 | 🔁 |
 
 ## 归档区（连续三次 ✅，不再复习）
 

@@ -161,6 +161,7 @@ git status -sb
   - 问答 5 题：**2 对 3 半对**（Q2 / Q4 / Q5 ⚠️）
   - 遗留：① 12/21 加练：环境变量 stage（`$BUILD_NUMBER` / `$WORKSPACE`）；② 12/20 周日休息
 - 下一项：**12/21 周一 Day 53** —— **项目 1 接入 Jenkins + 定时构建**（重排表 **#30**，困难）
+- 环境备忘（12/20 复盘后）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；Docker 也在服务器（镜像 `project1-tests:jenkins`、`project1-tests:day50`）
 
 
 ### 已交付

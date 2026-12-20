@@ -11,6 +11,9 @@
     - Q008 | 问题 | 一句话答案 | 🔁 | §3.2
 
 「展开」列 = 笔记所在目录名 + 可选小节，如 `day17 §3.2`。
+
+状态列：新题首次入库用笔记里的状态；**已存在的题以题库为准**（周复盘直接改题库，
+笔记是当天快照、不再覆盖题库状态）。
 """
 import re
 import sys
@@ -139,6 +142,8 @@ def main():
             ref = old[3]
         new = [qid, q.replace("|", "\\|"), a.replace("|", "\\|"), ref, state]
         if qid in existing:
+            # 状态列以题库为准（周复盘维护）—— 笔记是当天快照，不覆盖已存在题的状态
+            new[4] = existing[qid][4]
             if existing[qid][:5] != new:
                 existing[qid] = new
                 updated += 1

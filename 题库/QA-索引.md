@@ -125,17 +125,17 @@
 | Q100 | 加线程以后 TPS 不再上涨，你怎么判断瓶颈在压测机还是被测系统？ | 看 p50 的变化，加线程后 p50 明显涨就是服务器瓶颈，基本不动就是压测机瓶颈。 | day46 | ✅ |
 | Q101 | 性能报告的结论段必须包含哪三样东西？各举一个反例 | 必须包含：①一个数字。②一个边界。③一个动作。反例：①性能良好。②服务器吞吐量有 1880。③可以上线 | day47 | ✅ |
 | Q102 | 为什么报告里必须写「测试条件」？不写会导致什么后果？ | 因为需要告诉看报告的人是在什么条件下跑出来的结果。不写会导致别人没办法复现结果。不写条件，数字不可比（换环境就不能对比）。也不可用作决策依据。 | day47 | ✅ |
-| Q103 | TPS 达到 1880 但 p99 是 868ms，你怎么判断能不能上线？ | 先问目标 TPS 和 SLA（p99 阈值）——1880 是否达标、868ms 是否超 SLA；再评估 1% 慢请求对业务的影响。p90 只有 10ms 不代表没问题，因为问题恰恰藏在 p99 里。 | day47 | 🔁 |
+| Q103 | TPS 达到 1880 但 p99 是 868ms，你怎么判断能不能上线？ | 先问目标 TPS 和 SLA（p99 阈值）——1880 是否达标、868ms 是否超 SLA；再评估 1% 慢请求对业务的影响。p90 只有 10ms 不代表没问题，因为问题恰恰藏在 p99 里。 | day47 | ✅ |
 | Q104 | Locust 的 wait_time 不设会怎样？为什么要设成 constant(0)？ | 不设置会有默认有1-2秒等待时间，会导致TPS偏离较多。因为设成 constant(0) 可以让每个虚拟用户不等待，立刻发下一个请求。 | day48 | ✅ |
 | Q105 | JMeter 的 p50 在 Locust 的 CSV 里叫什么？Requests/s 对应什么？ | 叫`Median Response Time`，Requests/s 对应`TPS` | day48 | ✅ |
 | Q106 | 换成 Locust 之后，为什么 TPS 还是 1880 左右？ | 因为换工具不会改变环境属性。瓶颈是环境的属性，不是工具的属性 | day48 | ✅ |
 | Q107 | 镜像和容器是什么关系？docker stop 和 docker rm 差在哪？ | 镜像是模板、容器是实例；实例创建后就绑死那个镜像 ID。stop = 停止容器：进程停了、端口释放，但容器和可写层还在（docker ps -a 看得见）；rm = 连容器带可写层删掉 | day49 | 🔁 |
 | Q108 | Dockerfile 的 EXPOSE 8000 和 docker run -p 8081:8000 分别做什么？少一个会怎样？ | Dockerfile 的 EXPOSE 8000 是声明我监听 8000 端口，docker run -p 8081:8000 是把宿主机的 8081 接进来。少 -p → 访问不到；少 EXPOSE → 不影响。 | day49 | 🔁 |
-| Q109 | 为什么数据库数据不能直接放在容器里？数据卷怎么解决？ | 直接放在容器里会出现因为容器被删或者被重建而丢失数据。数据卷是生命周期是独立于容器的。 | day49 | 🔁 |
-| Q110 | Dockerfile 里为什么 COPY requirements.txt . 要放在 RUN pip install 前面？COPY . . 放前面会怎样？ | 把依赖和项目分开，进行逐层缓存。放在前面会导致代码变化，COPY . . 之后的层都会重跑（RUN pip install 也重跑）；前面的 FROM、WORKDIR 还是 CACHED | day50 | 🔁 |
+| Q109 | 为什么数据库数据不能直接放在容器里？数据卷怎么解决？ | 直接放在容器里会出现因为容器被删或者被重建而丢失数据。数据卷是生命周期是独立于容器的。 | day49 | ✅ |
+| Q110 | Dockerfile 里为什么 COPY requirements.txt . 要放在 RUN pip install 前面？COPY . . 放前面会怎样？ | 把依赖和项目分开，进行逐层缓存。放在前面会导致代码变化，COPY . . 之后的层都会重跑（RUN pip install 也重跑）；前面的 FROM、WORKDIR 还是 CACHED | day50 | ✅ |
 | Q111 | compose 文件里 `proxy_pass http://app:8000` 的 app 是什么？depends_on 能保证 nginx 一定拿到 200 吗？ | app 指的是compose 里的服务名，服务名 = 同一网络里的 DNS 名。不能保证，depends_on 只负责先开，如果开完之后有延迟 depends_on 保证不了能返回 200 | day50 | 🔁 |
 | Q112 | docker compose up -d --build 和 docker compose down 分别做了什么？down 不删什么？ | `docker compose up -d --build` 先 build 再起，`docker compose down` 先停再删容器最后删网络。不删镜像和数据卷。 | day50 | ✅ |
-| Q113 | Jenkins 服务 active、8080 也在监听，但浏览器打不开 —— 可能是什么原因？怎么解决（至少两种办法）？ | 访问路径：阿里云安全组没开 8080，所以 Windows 浏览器访问 `http://公网IP:8080`不通。两种办法：① SSH 隧道 ssh -N -L 8080:127.0.0.1:8080 qa + 浏览器 `http://localhost:8080`（推荐）；② 阿里云控制台开安全组 8080（不推荐长期暴露）。 | day51 | ⬜ |
+| Q113 | Jenkins 服务 active、8080 也在监听，但浏览器打不开 —— 可能是什么原因？怎么解决（至少两种办法）？ | 访问路径：阿里云安全组没开 8080，所以 Windows 浏览器访问 `http://公网IP:8080`不通。两种办法：① SSH 隧道 ssh -N -L 8080:127.0.0.1:8080 qa + 浏览器 `http://localhost:8080`（推荐）；② 阿里云控制台开安全组 8080（不推荐长期暴露）。 | day51 | ✅ |
 | Q114 | ssh -N -L 8080:127.0.0.1:8080 qa 里两个 8080 分别是谁的端口？-N 是什么？ | 前面的是本地端口，后面的是目标端口。-N是不执行远程命令 | day51 | ✅ |
 | Q115 | Freestyle 和 Pipeline 的区别？为什么 Pipeline 的配置能进 Git？ | Freestyle 的配置是在 UI 界面点，Pipeline 的配置是写在代码里。因为 Pipeline 的配置是写在代码里，可以放进文件被上传到 Git | day51 | ✅ |
 | Q116 | 为什么 usermod -aG docker jenkins 之后必须 systemctl restart jenkins 才生效？ | usermod 改的是用户组数据库，现在的 jenkins 还在拿着旧的用户组运行，重启才可以使用新用户组。 | day52 | ✅ |

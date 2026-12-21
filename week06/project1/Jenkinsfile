@@ -19,6 +19,14 @@ pipeline {
                 echo '测试完成：19 passed 看 Console Output'
             }
         }
+        stage('环境变量'){
+            steps {
+                sh 'echo "构建号=$BUILD_NUMBER"'
+                sh 'echo "任务名=$JOB_NAME"'
+                sh 'echo "工作区=$WORKSPACE"'
+                sh 'env | sort | head -20'
+            }
+        }
     }
 
     post {

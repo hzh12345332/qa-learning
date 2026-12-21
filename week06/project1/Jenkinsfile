@@ -15,9 +15,7 @@ pipeline {
         stage('跑测试') {
             steps {
                 sh 'mkdir -p week06/project1/reports'
-                sh 'docker run --rm --user "$(id -u):$(id -g)" -v 
-"${WORKSPACE}/week06/project1/reports:/app/reports" project1-tests:jenkins python -m pytest -p 
-no:cacheprovider --junitxml=reports/junit.xml ${PYTEST_ARGS}'
+                sh 'docker run --rm --user "$(id -u):$(id -g)" -v "${WORKSPACE}/week06/project1/reports:/app/reports" project1-tests:jenkins python -m pytest -p no:cacheprovider --junitxml=reports/junit.xml ${PYTEST_ARGS}'
             }
         }
         stage('出结果') {

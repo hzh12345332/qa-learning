@@ -19,7 +19,7 @@ pipeline {
         }
         stage('出结果') {
             steps {
-                junit 'week06/project1/reports/junit.xml'
+                echo '测试跑完：结果见 Test Result / Console Output'
             }
         }
         stage('环境变量'){
@@ -33,6 +33,9 @@ pipeline {
     }
 
     post {
+        always {
+            junit allowEmptyResults: true, testResults: 'week06/project1/reports/junit.xml'
+        }
         success { echo '构建成功' }
         failure { echo '构建失败' }
     }

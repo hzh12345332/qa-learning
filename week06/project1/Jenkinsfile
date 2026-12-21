@@ -6,6 +6,7 @@ pipeline {
     stages {
         stage('构建镜像') {
             steps {
+                sh 'rm -rf week06/project1/reports'
                 dir('week06/project1') {
                     sh 'docker build -t project1-tests:jenkins .'
                 }

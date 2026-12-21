@@ -1,6 +1,8 @@
 pipeline {
     agent any
-
+    parameters {
+        string(name: 'PYTEST_ARGS', defaultValue: '', description: '传给 pytest 的额外参数（例：-m smoke）；留空 = 全部 19 条')
+    }
     stages {
         stage('构建镜像') {
             steps {
@@ -11,7 +13,7 @@ pipeline {
         }
         stage('跑测试') {
             steps {
-                sh 'docker run --rm project1-tests:jenkins'
+                sh 'docker run --rm project1-tests:jenkins pytest ${params.PYTEST_ARGS}'
             }
         }
         stage('出结果') {

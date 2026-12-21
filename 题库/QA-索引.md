@@ -141,6 +141,9 @@
 | Q116 | 为什么 usermod -aG docker jenkins 之后必须 systemctl restart jenkins 才生效？ | usermod 改的是用户组数据库，现在的 jenkins 还在拿着旧的用户组运行，重启才可以使用新用户组。 | day52 | ✅ |
 | Q117 | Pipeline script from SCM 里 Jenkins 怎么拿到 week06/project1/Jenkinsfile？workspace 里为什么已经有整个仓库？ | 把 project1 上传到 Git之后，再在 Script Path 设置地址。因为 Jenkins 先 clone 仓库、再读 Jenkinsfile | day52 | ✅ |
 | Q118 | Jenkinsfile 里为什么需要 dir('week06/project1') { ... }？不写会在哪个目录跑？ | 因为 `docker build ... .` 的 `.` 是当前目录 —— 不 dir 的话 . 是 workspace 根，根目录没有 Dockerfile → build 失败。不写会跑在 `/var/lib/jenkins/workspace/day52-project1` | day52 | 🔁 |
+| Q119 | Build periodically 和 Poll SCM 的触发条件差在哪？各自触发的构建，Console Output 第一行分别显示什么？ | Build periodically 是到时间触发，Poll SCM 是每隔一段时间检测一次 Git，Git 有变化就会触发。Build periodically Console 第一行是 `Started by timer`；Poll SCM 第一行显示 `Started by an SCM change` | day53 | 🔁 |
+| Q120 | Jenkinsfile 里声明 parameters { string(name: 'PYTEST_ARGS', ...) } 后，传 -m smoke 是怎么变成 pytest 命令行参数的？定时 / 轮询触发的构建用的是哪个值？ | Jenkins 跑构建时把参数值注入成环境变量 PYTEST_ARGS，shell 在运行时展开 $PYTEST_ARGS。用的是 `defaultValue` | day53 | ✅ |
+| Q121 | 为什么 docker run 要加 `-v ...` 和 `--user "$(id -u):$(id -g)"`？junit 步骤为什么放 `post { always { ... } }`？ | 因为文件不能随着容器销毁而消失，`-v` 是绑定挂载（bind mount）到宿主机目录；`--user` 是让容器内进程以 `uid:gid 116:122`（jenkins 的数字 id）跑 → 写出的文件属 jenkins（容器里没有叫 jenkins 的用户也生效）放 `post { always { ... } }` 是为了失败也能有报告产出 | day53 | ✅ |
 
 ## 归档区（连续三次 ✅，不再复习）
 

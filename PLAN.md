@@ -151,17 +151,17 @@ git status -sb
 
 > 手动更新，别让它过期。
 
-- 最后更新：**2026-12-19**
-- 当前：**Day 52 完成 ✅ —— Jenkins pipeline 打通（#29 第 2/2 天）** —— `week08/day52/`
-  - 产出：**`week06/project1/Jenkinsfile` + `01-Jenkinsfile流水线笔记.md`（251 行）**；服务器 job `day52-project1`（Pipeline script from SCM）
-  - 权限：`usermod -aG docker jenkins` + `systemctl restart jenkins` → `id jenkins` 含 docker；`sudo -u jenkins docker ps` 通
-  - 流水线：Definition = **Pipeline script from SCM**（Repo URL / `*/main` / Script Path `week06/project1/Jenkinsfile`）→ `构建镜像`（`dir` → `docker build`）→ `跑测试`（`docker run --rm` → **19 passed in 19.74s**）→ `出结果` → `post`
-  - 验证：`#3/#4` 加「演示失败 `exit 1`」→ FAILURE + `post: 构建失败`；`#5` 删掉 → SUCCESS
-  - 踩坑：`docker --version` 能过 ≠ docker 权限够（`docker.sock` root:docker）；加组后要 restart；`Branches to build` 默认 `*/master` → `*/main`；GitHub 偶发 `GnuTLS recv error (-110)` → 重试；改流水线 = 改 Jenkinsfile + push
-  - 问答 5 题：**2 对 3 半对**（Q2 / Q4 / Q5 ⚠️）
-  - 遗留：① 12/21 加练：环境变量 stage（`$BUILD_NUMBER` / `$WORKSPACE`）；② 12/20 周日休息
-- 下一项：**12/21 周一 Day 53** —— **项目 1 接入 Jenkins + 定时构建**（重排表 **#30**，困难）
-- 环境备忘（12/20 复盘后）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；Docker 也在服务器（镜像 `project1-tests:jenkins`、`project1-tests:day50`）
+- 最后更新：**2026-12-21**
+- 当前：**Day 53 完成 ✅ —— 项目 1 接入 Jenkins 收尾：定时构建 + 构建参数 + JUnit 报告（#30）** —— `week09/day53/`
+  - 产出：**`week06/project1/Jenkinsfile`（参数化 + `--user` + `-v` 挂载 + `--junitxml` + `post always junit`）+ `01-CI定时构建与测试报告笔记.md`（419 行）**
+  - 服务器 job `day52-project1` 触发器：Build periodically **`H 2 * * *`** + Poll SCM **`H/15 * * * *`**
+  - 参数化：`PYTEST_ARGS` → `#16` 留空 `19 passed in 17.06s`；`#17` `-m smoke` → `2 passed, 17 deselected in 3.40s`；`#18` 单文件 → `2 passed in 1.76s`；首次跑完才出现 Build with Parameters
+  - JUnit：`--junitxml` → `-v` 挂载 → `junit`（post always + `allowEmptyResults: true`）；`#21` Test Result 19 tests / 0 failures；`#25` 构建前清旧报告；**`#28` `--user 116:122` → `19 passed in 27.82s`，`junit.xml` 属 `jenkins:jenkins`**
+  - 踩坑：`sh '...'` 里写 `${params.PYTEST_ARGS}` → dash `Bad substitution`（单引号里用 `${PYTEST_ARGS}`）；`sh '...'` 被回车断行 → Groovy `expecting '''`（`d39a286` → `5c55145` 修复）；GitHub 网络波动（GnuTLS / HTTP2 framing / 超时）→ fetch 失败每轮轮询自动重试，checkout 后失败不重试；docs commit 也触发轮询；`mkdir -p`（宿主机 jenkins）vs `--user`（容器内 116:122）
+  - 问答 5 题：**5/5 全对**；今日 3 题 Q119–Q121 已同步（题库 127 条）
+  - 遗留：① 12/22 加练：构建保留策略 `buildDiscarder(logRotator(numToKeepStr: '20'))`；② 12/22 周二 Day 54：#31 报告推送 + GitHub Actions（可砍）
+- 下一项：**12/22 周二 Day 54** —— **报告推送（企业微信 / 邮件）+ GitHub Actions（可砍）**（重排表 **#31**，一般）
+- 环境备忘（12/21 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；Docker 也在服务器（镜像 `project1-tests:jenkins`、`project1-tests:day50`）；`junit.xml` 落在 `week06/project1/reports/`（属 jenkins）
 
 
 ### 已交付

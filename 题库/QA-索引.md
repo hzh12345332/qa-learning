@@ -144,6 +144,9 @@
 | Q119 | Build periodically 和 Poll SCM 的触发条件差在哪？各自触发的构建，Console Output 第一行分别显示什么？ | Build periodically 是到时间触发，Poll SCM 是每隔一段时间检测一次 Git，Git 有变化就会触发。Build periodically Console 第一行是 `Started by timer`；Poll SCM 第一行显示 `Started by an SCM change` | day53 | 🔁 |
 | Q120 | Jenkinsfile 里声明 parameters { string(name: 'PYTEST_ARGS', ...) } 后，传 -m smoke 是怎么变成 pytest 命令行参数的？定时 / 轮询触发的构建用的是哪个值？ | Jenkins 跑构建时把参数值注入成环境变量 PYTEST_ARGS，shell 在运行时展开 $PYTEST_ARGS。用的是 `defaultValue` | day53 | ✅ |
 | Q121 | 为什么 docker run 要加 `-v ...` 和 `--user "$(id -u):$(id -g)"`？junit 步骤为什么放 `post { always { ... } }`？ | 因为文件不能随着容器销毁而消失，`-v` 是绑定挂载（bind mount）到宿主机目录；`--user` 是让容器内进程以 `uid:gid 116:122`（jenkins 的数字 id）跑 → 写出的文件属 jenkins（容器里没有叫 jenkins 的用户也生效）放 `post { always { ... } }` 是为了失败也能有报告产出 | day53 | ✅ |
+| Q122 | 企业微信群机器人为什么给一个 webhook URL 就能发消息？为什么这个 URL 不能写进 Jenkinsfile（要放 Jenkins 凭据）？ | URL 里的 key 标识哪个群机器人，往这个 URL POST JSON，企业微信就以该机器人身份往群里发消息——不需要登录，URL 本身就是口令；写进公开仓库的 Jenkinsfile = 谁都能拿它发消息 | day54 | 🔁 |
+| Q123 | 通知为什么要放在 post { always { ... } } 里？currentBuild.currentResult 和 withEnv 在通知流程里各起什么作用？ | 因为放在 stage 里面会因为前面的 stage 失败导致没有执行，但是失败时的通知也很重要，所以放在 post { always { ... } } 里确保任何情况都会执行。currentBuild.currentResult 是本次构建的结果（SUCCESS / FAILURE / UNSTABLE / ABORTED）；withEnv 把它注入成环境变量 BUILD_RESULT，notify.py 才能读到。 | day54 | 🔁 |
+| Q124 | GitHub Actions 的 workflow 放哪、谁执行、怎么触发？它和 Jenkins 的三个区别是什么？ | workflow 放仓库根 .github/workflows/，GitHub 执行，有 push 到 main 且改了这些路径才触发。区别：①机器：GitHub Actions 是 GitHub 的 runner，Jenkins 是云服务器。②配置：GitHub Actions 是 .github/workflows/*.yml，Jenkins 是 Jenkinsfile +  job 页面配置。③触发：GitHub Actions 是push 到 main 且路径匹配触发和`pull_request / schedule / workflow_dispatch`触发，Jenkins 是手动/定时/Poll SCM 触发。 | day54 | 🔁 |
 
 ## 归档区（连续三次 ✅，不再复习）
 

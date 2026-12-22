@@ -39,6 +39,13 @@ pipeline {
     post {
         always {
             junit allowEmptyResults: true, testResults: 'week06/project1/reports/junit.xml'
+            script {
+                withEnv(["BUILD_RESULT=${currentBuild.currentResult}"]) {
+                    withCredentials([string(credentialsId: 'wecom-webhook', variable: 'WECOM_WEBHOOK')]) {
+                        sh 'python3 week06/project1/ci/notify.py'
+                    }
+                }
+            }
         }
         success { echo '构建成功' }
         failure { echo '构建失败' }

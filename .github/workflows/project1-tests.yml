@@ -1,0 +1,26 @@
+name: project1-tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "week06/project1/**"
+      - ".github/workflows/project1-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: week06/project1
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 装依赖
+        run: pip install -r requirements.txt
+      - name: 跑测试
+        run: python -m pytest

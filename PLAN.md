@@ -151,17 +151,18 @@ git status -sb
 
 > 手动更新，别让它过期。
 
-- 最后更新：**2026-12-21**
-- 当前：**Day 53 完成 ✅ —— 项目 1 接入 Jenkins 收尾：定时构建 + 构建参数 + JUnit 报告（#30）** —— `week09/day53/`
-  - 产出：**`week06/project1/Jenkinsfile`（参数化 + `--user` + `-v` 挂载 + `--junitxml` + `post always junit`）+ `01-CI定时构建与测试报告笔记.md`（419 行）**
-  - 服务器 job `day52-project1` 触发器：Build periodically **`H 2 * * *`** + Poll SCM **`H/15 * * * *`**
-  - 参数化：`PYTEST_ARGS` → `#16` 留空 `19 passed in 17.06s`；`#17` `-m smoke` → `2 passed, 17 deselected in 3.40s`；`#18` 单文件 → `2 passed in 1.76s`；首次跑完才出现 Build with Parameters
-  - JUnit：`--junitxml` → `-v` 挂载 → `junit`（post always + `allowEmptyResults: true`）；`#21` Test Result 19 tests / 0 failures；`#25` 构建前清旧报告；**`#28` `--user 116:122` → `19 passed in 27.82s`，`junit.xml` 属 `jenkins:jenkins`**
-  - 踩坑：`sh '...'` 里写 `${params.PYTEST_ARGS}` → dash `Bad substitution`（单引号里用 `${PYTEST_ARGS}`）；`sh '...'` 被回车断行 → Groovy `expecting '''`（`d39a286` → `5c55145` 修复）；GitHub 网络波动（GnuTLS / HTTP2 framing / 超时）→ fetch 失败每轮轮询自动重试，checkout 后失败不重试；docs commit 也触发轮询；`mkdir -p`（宿主机 jenkins）vs `--user`（容器内 116:122）
-  - 问答 5 题：**5/5 全对**；今日 3 题 Q119–Q121 已同步（题库 127 条）
-  - 遗留：① 12/22 加练：构建保留策略 `buildDiscarder(logRotator(numToKeepStr: '20'))`；② 12/22 周二 Day 54：#31 报告推送 + GitHub Actions（可砍）
-- 下一项：**12/22 周二 Day 54** —— **报告推送（企业微信 / 邮件）+ GitHub Actions（可砍）**（重排表 **#31**，一般）
-- 环境备忘（12/21 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；Docker 也在服务器（镜像 `project1-tests:jenkins`、`project1-tests:day50`）；`junit.xml` 落在 `week06/project1/reports/`（属 jenkins）
+- 最后更新：**2026-12-22**
+- 当前：**Day 54 完成 ✅ —— 报告推送（企业微信 webhook）+ GitHub Actions（#31）** —— `week09/day54/`
+  - 产出：`week06/project1/ci/notify.py`（38 行）+ `.github/workflows/project1-tests.yml`（25 行）+ `week06/project1/Jenkinsfile`（`buildDiscarder` + `post always` 通知）+ `01-报告推送与GitHubActions笔记.md`（224 行）
+  - 企微群机器人：「测试通知(2)」→ 群机器人 `Jenkins 测试通知`；webhook 存 Jenkins 凭据 **`wecom-webhook`**（Secret text，System → 全局凭据 unrestricted）
+  - 通知：`post always` → `withEnv(["BUILD_RESULT=${currentBuild.currentResult}"])` + `withCredentials` → `sh 'python3 week06/project1/ci/notify.py'`；`#35` `19 passed in 16.28s` + `notify: 200`；`#36` `-k not_exist` → FAILURE + notify；`#37` 恢复 SUCCESS
+  - GitHub Actions：run #1 绿（job `test` 10s，`19 个测试用例通过，耗时 1.68 秒`）；`on.push.paths` 过滤（`week06/project1/**` + workflow 自身）；`.github/` 放仓库根目录
+  - 12/22 加练：`options { buildDiscarder(logRotator(numToKeepStr: '20')) }` → `#31` 验证；`week08/day52` + `week09/day53` README 已打勾
+  - 踩坑：fetch 失败（#32/#34）流水线没启动 → post 不发通知，下一轮轮询自动重试；企微 HTTP 200 要看 `errcode`；`BUILD_URL` 是 localhost 手机打不开；通知自己失败会让构建红（可用 `catchError`）；`paths` 按文件路径不看 commit message；Actions runner 每次全新要装依赖
+  - 问答 5 题：**3 ✅ 2 ⚠️**（Q2 漏 `catchError` 解法；Q4「Actions 不拉代码」不准确）；今日 3 题 Q122–Q124 已同步（题库 **130** 条，均 🔁）
+  - 遗留：① 12/23 加练：通知带 junit 统计（`tests` / `failures`，读 `week06/project1/reports/junit.xml`）；② 12/23 周三 Day 55：项目 3 ① 需求梳理 + 三类数据源（#32）
+- 下一项：**12/23 周三 Day 55** —— **项目 3 ①：需求梳理 + 三类数据源**（重排表 **#32**，一般，产出「数据集」）
+- 环境备忘（12/22 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；最新构建 **#39**；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`（run #1 绿）
 
 
 ### 已交付

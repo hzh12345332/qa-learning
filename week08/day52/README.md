@@ -59,8 +59,8 @@ ssh -N -L 8080:127.0.0.1:8080 qa
 
 给 Jenkinsfile 加一个 `环境变量` stage，打印 `$BUILD_NUMBER` / `$JOB_NAME` / `$WORKSPACE` + `env | sort | head -20`（见 Day52 手册 §12）：
 
-- [ ] Console 看到 `构建号=…`、`任务名=day52-project1`、`工作区=/var/lib/jenkins/workspace/day52-project1`
-- [ ] 能说出 `$BUILD_NUMBER` / `$WORKSPACE` 怎么变成环境变量
+- [x] Console 看到 `构建号=…`、`任务名=day52-project1`、`工作区=/var/lib/jenkins/workspace/day52-project1`（12/21 实测：commit `1ec270e` → Build #6：`构建号=6` / `任务名=day52-project1` / `工作区=/var/lib/jenkins/workspace/day52-project1`）
+- [x] 能说出 `$BUILD_NUMBER` / `$WORKSPACE` 怎么变成环境变量（Jenkins 跑 `sh` 前把构建上下文注入成环境变量，`sh` 里 `$VAR` 取）
 
 ## 明天（12/20 周日休息 → 12/21 周一 Day 53）
 

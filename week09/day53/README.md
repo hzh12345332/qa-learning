@@ -71,9 +71,9 @@ ssh -N -L 8080:127.0.0.1:8080 qa
     }
 ```
 
-- [ ] 跑完一次后，Configure 页出现 **Discard old builds** 勾选，**Max # of builds to keep = 20**
-- [ ] 能说出为什么定时任务要配它（构建记录 / 日志 / 报告会一直累积）
-- [ ] 写成 / 没写成，卡在哪
+- [x] 跑完一次后，Configure 页出现 **Discard old builds** 勾选，**Max # of builds to keep = 20**（12/22 实测：commit `260604f` → #31 `19 passed in 14.99s`，Configure 页已确认）
+- [x] 能说出为什么定时任务要配它（构建记录 / 日志 / 报告会一直累积）
+- [x] 写成 / 没写成，卡在哪（✅ 完成）
 
 ## 明天（12/22 周二 Day 54 · #31）
 

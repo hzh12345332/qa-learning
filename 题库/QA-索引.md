@@ -147,6 +147,9 @@
 | Q122 | 企业微信群机器人为什么给一个 webhook URL 就能发消息？为什么这个 URL 不能写进 Jenkinsfile（要放 Jenkins 凭据）？ | URL 里的 key 标识哪个群机器人，往这个 URL POST JSON，企业微信就以该机器人身份往群里发消息——不需要登录，URL 本身就是口令；写进公开仓库的 Jenkinsfile = 谁都能拿它发消息 | day54 | 🔁 |
 | Q123 | 通知为什么要放在 post { always { ... } } 里？currentBuild.currentResult 和 withEnv 在通知流程里各起什么作用？ | 因为放在 stage 里面会因为前面的 stage 失败导致没有执行，但是失败时的通知也很重要，所以放在 post { always { ... } } 里确保任何情况都会执行。currentBuild.currentResult 是本次构建的结果（SUCCESS / FAILURE / UNSTABLE / ABORTED）；withEnv 把它注入成环境变量 BUILD_RESULT，notify.py 才能读到。 | day54 | 🔁 |
 | Q124 | GitHub Actions 的 workflow 放哪、谁执行、怎么触发？它和 Jenkins 的三个区别是什么？ | workflow 放仓库根 .github/workflows/，GitHub 执行，有 push 到 main 且改了这些路径才触发。区别：①机器：GitHub Actions 是 GitHub 的 runner，Jenkins 是云服务器。②配置：GitHub Actions 是 .github/workflows/*.yml，Jenkins 是 Jenkinsfile +  job 页面配置。③触发：GitHub Actions 是push 到 main 且路径匹配触发和`pull_request / schedule / workflow_dispatch`触发，Jenkins 是手动/定时/Poll SCM 触发。 | day54 | 🔁 |
+| Q125 | 项目 3 的三类数据源分别是什么？合规红线是哪几条？ | 1. 公开接口文档。2. 自己的业务。3. 公开需求数据集。红线：不抓取需要登录的平台数据；不涉及真实的公司名称、业务信息和代码；数据源必须全部脱敏或公开；引用公开内容用自己的话改写，留下来源 + 许可 | day55 | 🔁 |
+| Q126 | 需求描述为什么要有唯一的 req_id 和 scenario_tags？后面哪些指标 / 环节会用到它们？ | req_id 是每条需求的唯一标识 → 生成的每条用例写 req_id 关联回需求（追溯）；每条需求的有效率、覆盖率按 req_id 汇总。scenario_tags 定义这条需求的场景清单 → 场景覆盖率 的分母（需求场景总数）从这里来；漏测率也按场景算。 | day55 | ⬜ |
+| Q127 | 为什么样本要覆盖「简单 CRUD / 中等业务流 / 复杂状态机」三种复杂度？只准备一种会怎样？ | 三种复杂度对 AI 难度不同（简单 CRUD 容易、复杂状态机、权限、并发弱）；只准备一种 → 结论以偏概全，提效比、漏测数字无法推广，也没法对比不同复杂度下 AI 的表现差异 | day55 | ⬜ |
 
 ## 归档区（连续三次 ✅，不再复习）
 

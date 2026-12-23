@@ -151,18 +151,17 @@ git status -sb
 
 > 手动更新，别让它过期。
 
-- 最后更新：**2026-12-22**
-- 当前：**Day 54 完成 ✅ —— 报告推送（企业微信 webhook）+ GitHub Actions（#31）** —— `week09/day54/`
-  - 产出：`week06/project1/ci/notify.py`（38 行）+ `.github/workflows/project1-tests.yml`（25 行）+ `week06/project1/Jenkinsfile`（`buildDiscarder` + `post always` 通知）+ `01-报告推送与GitHubActions笔记.md`（224 行）
-  - 企微群机器人：「测试通知(2)」→ 群机器人 `Jenkins 测试通知`；webhook 存 Jenkins 凭据 **`wecom-webhook`**（Secret text，System → 全局凭据 unrestricted）
-  - 通知：`post always` → `withEnv(["BUILD_RESULT=${currentBuild.currentResult}"])` + `withCredentials` → `sh 'python3 week06/project1/ci/notify.py'`；`#35` `19 passed in 16.28s` + `notify: 200`；`#36` `-k not_exist` → FAILURE + notify；`#37` 恢复 SUCCESS
-  - GitHub Actions：run #1 绿（job `test` 10s，`19 个测试用例通过，耗时 1.68 秒`）；`on.push.paths` 过滤（`week06/project1/**` + workflow 自身）；`.github/` 放仓库根目录
-  - 12/22 加练：`options { buildDiscarder(logRotator(numToKeepStr: '20')) }` → `#31` 验证；`week08/day52` + `week09/day53` README 已打勾
-  - 踩坑：fetch 失败（#32/#34）流水线没启动 → post 不发通知，下一轮轮询自动重试；企微 HTTP 200 要看 `errcode`；`BUILD_URL` 是 localhost 手机打不开；通知自己失败会让构建红（可用 `catchError`）；`paths` 按文件路径不看 commit message；Actions runner 每次全新要装依赖
-  - 问答 5 题：**3 ✅ 2 ⚠️**（Q2 漏 `catchError` 解法；Q4「Actions 不拉代码」不准确）；今日 3 题 Q122–Q124 已同步（题库 **130** 条，均 🔁）
-  - 遗留：① 12/23 加练：通知带 junit 统计（`tests` / `failures`，读 `week06/project1/reports/junit.xml`）；② 12/23 周三 Day 55：项目 3 ① 需求梳理 + 三类数据源（#32）
-- 下一项：**12/23 周三 Day 55** —— **项目 3 ①：需求梳理 + 三类数据源**（重排表 **#32**，一般，产出「数据集」）
-- 环境备忘（12/22 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；最新构建 **#39**；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`（run #1 绿）
+- 最后更新：**2026-12-23**
+- 当前：**Day 55 完成 ✅ —— 项目 3 ①：需求梳理 + 三类数据源（#32 第 1/2 天）** —— `week09/day55/`
+  - 产出：独立仓库 **`ai-testcase-lab`**（首次 push `b3027f9`）：`docs/scope.md`（56 行，九节）、`data/requirements.md`（4 张卡）→ `scripts/build_dataset.py` → `data/requirements.jsonl`、`data/sources.md`、`data/README.md`、`README.md`；`week09/day55/01-项目3需求梳理与数据源笔记.md`（150 行）
+  - 数据集：**4 条**（A×2 登录 / 购物车；B×1 直播间预约与开播提醒；C×1 项目媒体分桶落盘；simple×2、medium×1、complex×1）；`python scripts/build_dataset.py` → `OK: 4 条需求 | 来源 A,B,C | 复杂度 complex,medium,simple`
+  - 合规 / 许可：C 类 license = FSL-1.1-Apache-2.0；B 类脱敏自撰；`.env`（DeepSeek 新 key）+ `.gitignore` 未进 Git；空目录 `.gitkeep`
+  - 12/23 加练：`notify.py` 加 `junit_summary()` → #42 通知「测试报告：19 条用例，失败 0 条」（commit `29f1897`）
+  - 踩坑：A 类文档没写的规则要标「待验证」；DummyJSON cart 是模拟接口不落库、`products` 元素是 `{id, quantity}`；Git 不跟踪空目录要 `.gitkeep`；新仓库首次 push 要 `-u origin main`；FSL 不是 OSI 开源（非竞争可用）
+  - 问答 5 题：**2 ✅ 3 ⚠️**（Q1 FSL 说成「不许商用」；Q3 把 `req_id` 当去重依据；Q4 把「3 个需求」和「重复 3 次」混了）；今日 3 题 Q125–Q127 已同步（题库 **133** 条；Q125 🔁、Q126 ⬜、Q127 ⬜）
+  - 遗留：① 12/24 加练：`build_dataset.py` 加两条校验（id 前缀一致 / `scenario_tags` ≥ 2）+ 去掉 `data/README.md` §4 的「加练后补上」；② 12/24 周四 Day 56：数据清洗 + 评分维度定 3 个（#32 收尾 + #33 起）
+- 下一项：**12/24 周四 Day 56** —— **项目 3：数据清洗 + 评分维度定 3 个**（重排表 **#32, #33**，产出「清洗后数据集 + 评分标准」）
+- 环境备忘（12/23 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `b3027f9`）；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）
 
 
 ### 已交付

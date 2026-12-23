@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import urllib.request
+import xml.etree.ElementTree as ET
 
 WEBHOOK = os.environ.get("WECOM_WEBHOOK", "").strip()
 if not WEBHOOK:
@@ -17,10 +18,24 @@ num = os.environ.get("BUILD_NUMBER", "?")
 args = os.environ.get("PYTEST_ARGS", "").strip() or "（留空 = 全量 19 条）"
 url = os.environ.get("BUILD_URL", "")
 
+def junit_summary(path="week06/project1/reports/junit.xml"):
+    try:
+        root = ET.parse(path).getroot()
+    except Exception:
+        return "（没有 junit.xml）"
+    suite = root.find("testsuite") if root.tag == "testsuites" else root
+    if suite is None:
+        return "（junit.xml 为空）"
+    return "%s 条用例，失败 %s 条" % (
+        suite.attrib.get("tests", "?"),
+        suite.attrib.get("failures", "?"),
+    )
+
 lines = [
     "【%s】%s #%s" % (result, job, num),
     "参数 PYTEST_ARGS：%s" % args,
     "构建链接：%s" % url,
+    "测试报告：%s" % junit_summary(),
 ]
 payload = {"msgtype": "text", "text": {"content": "\n".join(lines)}}
 req = urllib.request.Request(

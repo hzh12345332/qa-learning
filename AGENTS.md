@@ -42,6 +42,22 @@
 | 12/14 | 性能 | 服务器端 nginx 日志对照 | `week07/day47/nqlog.txt` | ⬜ |
 ```
 
+### 项目 3 的产物放哪（2026-12-23 定）
+
+- **项目 3 在独立仓库** `D:\work\ai-testcase-lab`（`github.com/hzh12345332/ai-testcase-lab`，public）—— 简历上的独立项目，**不要**塞回 `qa-learning` 子目录；`qa-learning` 只放学习笔记、`weekNN/dayNN/README.md`、`题库/`、CI 相关（`week06/project1/**`、`.github/workflows/`、`tools/sync_qa.py`）。
+- 项目 3 的规格 / 数据都在这个仓库里，**出手册前先读当前版本**（别凭记忆）：
+
+| 文件 | 作用 |
+|---|---|
+| `docs/scope.md` | 需求梳理（目标 / 输入输出 / 流程 / 范围 / 实验计划 / 验收 / 风险） |
+| `docs/scoring.md` | 评分标准（3 维度 + 权重 + 0–5 判据 + 总分判定 + 一票否决 + 去重） |
+| `data/requirements.md` → `python scripts/build_dataset.py` → `data/requirements.jsonl` | 需求数据集（人写 md，脚本出机读 + 校验） |
+| `review/calibration-cases.md` | 评分标准校准样例（手写 3 条：好 / 捏造 / 含糊） |
+| `data/README.md` / `data/sources.md` | 数据字典 / 来源·许可·脱敏 |
+
+- **改了 `data/requirements.md` 必须重跑 `python scripts/build_dataset.py`**（生成 `requirements.jsonl`），两个文件一起提交。
+- **API key 只在 `ai-testcase-lab/.env`**（`DEEPSEEK_API_KEY`，`.gitignore` 忽略）：模型 `deepseek-chat`（OpenAI 兼容 `https://api.deepseek.com`；实测返回的 `model` 会显示 `deepseek-flash`，不是错）。
+
 ## 二、恢复上下文只读这三个
 
 | 文件 | 作用 |
@@ -170,6 +186,8 @@
   **截断只能证明「我没看到」，不能证明「全文里没有」。**
 - **读工作区外的文件不要带 `sandbox_permissions`** —— 默认权限就能读（2026-12-17 实测）；
   只有**写** D 盘才要提权（`edit` / `write` + `danger-full-access`）。别为了让 AI 读而让用户反复点授权。
+
+- **不要把口令写进仓库 / 笔记 / 聊天 / 截图** —— API key、webhook URL、凭据等只放 `.env`（`.gitignore` 忽略）或 Jenkins 凭据；终端里用 `$VAR` 展开、不要 `echo` 出来；贴终端输出前扫一眼有没有 `sk-` / `key=` 这类串（12/23 企微 webhook、12/24 DeepSeek key 都按这个处理）。万一泄露：**第一步在平台吊销 / 轮换 key**，再清仓库（`git rm --cached` + 清历史）。
 
 ## 七、加练体系
 

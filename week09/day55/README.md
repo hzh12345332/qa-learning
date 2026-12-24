@@ -69,10 +69,10 @@ git status -sb
 
 给 `ai-testcase-lab/scripts/build_dataset.py` 加两条校验（见 Day55 手册 §12）：① `source_type` 与 ID 前缀一致（`REQ-A-*` 必须是 A）；② `scenario_tags` 至少 2 个标签。
 
-- [ ] 正常数据：`python scripts/build_dataset.py` 仍 `OK: 4 条需求 …`
-- [ ] 故意改错某条 `source_type`（或 ID 前缀）→ `校验失败：` 且退出码 1；改回 → 又 OK
-- [ ] 写成 / 没写成，卡在哪
-- [ ] 同时把 `data/README.md` §4 那句「（12/24 加练后补上）」去掉
+- [x] 正常数据：`python scripts/build_dataset.py` 仍 `OK: 4 条需求 …`
+- [x] 故意改错某条 `source_type`（或 ID 前缀）→ `校验失败：` 且退出码 1；改回 → 又 OK（12/24 实测：报「source_type 要是 A/B/C」+「id 与 source_type 不匹配」，改回 → OK）
+- [x] 写成 / 没写成，卡在哪（✅ 完成，commit `9181d42`）
+- [x] 同时把 `data/README.md` §4 那句「（12/24 加练后补上）」去掉
 
 ## 明天（12/24 周四 Day 56 · #32 收尾 + #33 起）
 

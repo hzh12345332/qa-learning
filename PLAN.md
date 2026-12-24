@@ -151,17 +151,18 @@ git status -sb
 
 > 手动更新，别让它过期。
 
-- 最后更新：**2026-12-23**
-- 当前：**Day 55 完成 ✅ —— 项目 3 ①：需求梳理 + 三类数据源（#32 第 1/2 天）** —— `week09/day55/`
-  - 产出：独立仓库 **`ai-testcase-lab`**（首次 push `b3027f9`）：`docs/scope.md`（56 行，九节）、`data/requirements.md`（4 张卡）→ `scripts/build_dataset.py` → `data/requirements.jsonl`、`data/sources.md`、`data/README.md`、`README.md`；`week09/day55/01-项目3需求梳理与数据源笔记.md`（150 行）
-  - 数据集：**4 条**（A×2 登录 / 购物车；B×1 直播间预约与开播提醒；C×1 项目媒体分桶落盘；simple×2、medium×1、complex×1）；`python scripts/build_dataset.py` → `OK: 4 条需求 | 来源 A,B,C | 复杂度 complex,medium,simple`
-  - 合规 / 许可：C 类 license = FSL-1.1-Apache-2.0；B 类脱敏自撰；`.env`（DeepSeek 新 key）+ `.gitignore` 未进 Git；空目录 `.gitkeep`
-  - 12/23 加练：`notify.py` 加 `junit_summary()` → #42 通知「测试报告：19 条用例，失败 0 条」（commit `29f1897`）
-  - 踩坑：A 类文档没写的规则要标「待验证」；DummyJSON cart 是模拟接口不落库、`products` 元素是 `{id, quantity}`；Git 不跟踪空目录要 `.gitkeep`；新仓库首次 push 要 `-u origin main`；FSL 不是 OSI 开源（非竞争可用）
-  - 问答 5 题：**2 ✅ 3 ⚠️**（Q1 FSL 说成「不许商用」；Q3 把 `req_id` 当去重依据；Q4 把「3 个需求」和「重复 3 次」混了）；今日 3 题 Q125–Q127 已同步（题库 **133** 条；Q125 🔁、Q126 ⬜、Q127 ⬜）
-  - 遗留：① 12/24 加练：`build_dataset.py` 加两条校验（id 前缀一致 / `scenario_tags` ≥ 2）+ 去掉 `data/README.md` §4 的「加练后补上」；② 12/24 周四 Day 56：数据清洗 + 评分维度定 3 个（#32 收尾 + #33 起）
-- 下一项：**12/24 周四 Day 56** —— **项目 3：数据清洗 + 评分维度定 3 个**（重排表 **#32, #33**，产出「清洗后数据集 + 评分标准」）
-- 环境备忘（12/23 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `b3027f9`）；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）
+- 最后更新：**2026-12-24**
+- 当前：**Day 56 完成 ✅ —— 项目 3 ②：数据清洗 + 评分维度定 3 个（#32 第 2/2 天 + #33 第 1/3 天）** —— `week09/day56/`
+  - 产出：`ai-testcase-lab`：清洗后数据集（4 条需求，场景清单 9–10 个/条）、`docs/scoring.md` v1、`review/calibration-cases.md`、`scripts/build_dataset.py`（两校验 + `newline="\n"`）；`week09/day56/01-数据清洗与评分标准笔记.md`（191 行）
+  - 评分标准 v1：**有效性 40% / 可执行性 30% / 覆盖贡献 30%**（砍「缺陷发现潜力」）；0–5 判据 + 总分 = Σ(分×权重)；≥3.5 可直接采用、2.0 ≤ 总分 < 3.5 修改后采用、<2.0 弃用；**一票否决：有效性 = 0 或 可执行性 = 0 → 弃用**；去重相似度 0.85（待实验）
+  - 校准：CAL-001 好 `5.0` 可直接采用；CAL-002 捏造 `3.0` → 有效性 0 否决 → 弃用；CAL-003 含糊 `2.5` → 可执行性 0 否决 → 弃用
+  - DeepSeek smoke：HTTP 200，`pong 🏓`（请求 `deepseek-chat`，返回 `model` 显示 `deepseek-flash`）
+  - 12/24 加练：`build_dataset.py` 加两条校验（id 前缀一致 / `scenario_tags` ≥ 2）→ commit `9181d42`；day55 README 已打勾（`cea842e`）
+  - 踩坑：类别词不能当场景标签（要具体可判）；「取消后重新预约」是状态流转新场景；改 md 要重跑 `build_dataset.py`；`projects_root 不可达` 勿加到 `title` 行；底线规则用一票否决而非调权重；校准样例要专门写
+  - 问答 5 题：**4 ✅ 1 ⚠️**（Q5 把「带错误 token」当成清单里没有的场景）；今日 3 题 Q128–Q130 已同步（题库 **136** 条；Q128 🔁、Q129 🔁、Q130 ✅）
+  - 遗留：① 12/25 加练：REQ-B-001 手写好用例打分 + 主流程用例看掉分维度；② 12/25 周五 Day 57 **上午半天**：评分标准实现（上）`src/scorer.py`（下午有事）；12/26 集中「实现（下）+ 批量跑」
+- 下一项：**12/25 周五 Day 57** —— **评分标准实现（上）**（重排表 **#33**，困难；**上午半天 3h**）
+- 环境备忘（12/24 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `e820306`，另 scoring/calibration 的「可执行性=0 否决」修订待提交）；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）
 
 
 ### 已交付

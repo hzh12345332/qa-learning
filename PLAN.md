@@ -160,7 +160,7 @@ git status -sb
   - 12/24 加练：`build_dataset.py` 加两条校验（id 前缀一致 / `scenario_tags` ≥ 2）→ commit `9181d42`；day55 README 已打勾（`cea842e`）
   - 踩坑：类别词不能当场景标签（要具体可判）；「取消后重新预约」是状态流转新场景；改 md 要重跑 `build_dataset.py`；`projects_root 不可达` 勿加到 `title` 行；底线规则用一票否决而非调权重；校准样例要专门写
   - 问答 5 题：**4 ✅ 1 ⚠️**（Q5 把「带错误 token」当成清单里没有的场景）；今日 3 题 Q128–Q130 已同步（题库 **136** 条；Q128 🔁、Q129 🔁、Q130 ✅）
-  - 遗留：① 12/25 加练：REQ-B-001 手写好用例打分 + 主流程用例看掉分维度；② 12/25 周五 Day 57 **上午半天**：评分标准实现（上）`src/scorer.py`（下午有事）；12/26 集中「实现（下）+ 批量跑」
+  - 遗留：① 12/25 加练 ✅（12/25 早上完成：校准样例补到 7 条 `CASE-B-001/002/003/004`（样例 6 改判「重复」；样例 7 演示覆盖贡献 ≤2 封顶）+ `docs/scoring.md` v2「查重命中直接弃用 / 覆盖贡献 ≤2 封顶」；**遗留**：查重相似度 >0.85 是手写假设未实算（规则 v0 实算 0.1–0.4）→ 12/26 定相似度方法 / 12/28–29 阈值实验）；② 12/25 周五 Day 57 **上午半天**：评分标准实现（上）`src/scorer.py`（下午有事）；12/26 集中「实现（下）+ 批量跑」
 - 下一项：**12/25 周五 Day 57** —— **评分标准实现（上）**（重排表 **#33**，困难；**上午半天 3h**）
 - 环境备忘（12/24 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `7deb57b`（scoring §4 加「可执行性=0 否决」+ CAL-003 判弃用））；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；**DeepSeek smoke 实测**：请求 `deepseek-chat` → HTTP 200、`pong 🏓`、返回 `model` 显示 `deepseek-flash`（服务端映射，不是错）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）
 

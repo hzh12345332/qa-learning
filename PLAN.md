@@ -159,7 +159,7 @@ git status -sb
   - 踩坑：路径正则 `(?<![A-Za-z0-9_])` 排除 `emilys/emilyspass`；`executable()` 返回 `(分, 理由)` 要解包；判定顺序 查重命中→一票否决→总分→封顶；查重命中 `total=None`；手写「相似度 >0.85」是假设别硬凑
   - 问答 5 题：**2 ✅ 3 ⚠️**（Q2 有效性 0 第二条路没说准；Q4 细节词判 4/5 原因说成语义；Q5 相似度没答方法/阈值实验）；今日 3 题 Q131–Q133 已同步（均 🔁；Q132/Q133 已订正答案）
   - 提交：`ai-testcase-lab` `243a8f0`（骨架拼出 v0）→ `cf5d4f6`（main 接入校准对照）→ `e6e0e82`（校准按实测订正 + scoring v2.1）；`qa-learning` `fa75b11`（12/25 加练记录）+ day57 待提交
-  - 遗留：① 12/26 加练：REQ-A-002 手写用例跑 scorer（过拟合检查）；② 12/26 周六 Day 58：实现（下）+ 批量跑（相似度方法对比 + 生成/解析 + 批量跑 4 条需求）
+  - 遗留：① 12/26 加练 ✅（12/26 早上完成：EXTRA-001 4/5/5→4.6 可直接采用；EXTRA-002 手写 4/0/1→2.3 弃用 vs 规则 4/3/2→3.1 修改后采用；9 条判定一致 6/9 → 规则盲点记入 day57 README）；② 12/26 周六 Day 58：实现（下）+ 批量跑（相似度方法对比 + 生成/解析 + 批量跑 4 条需求）
 - 下一项：**12/26 周六 Day 58** —— **实现（下）+ 批量跑**（重排表 **#33**，第 3/3 天）
 - 环境备忘（12/24 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `e6e0e82`（Day 57：scorer v0 + 校准按实测订正 + scoring v2.1））；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；**DeepSeek smoke 实测**：请求 `deepseek-chat` → HTTP 200、`pong 🏓`、返回 `model` 显示 `deepseek-flash`（服务端映射，不是错）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）
 

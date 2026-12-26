@@ -151,17 +151,17 @@ git status -sb
 
 > 手动更新，别让它过期。
 
-- 最后更新：**2026-12-25**
-- 当前：**Day 57 完成 ✅ —— 项目 3 ③：评分标准实现（上）（#33 第 2/3 天）** —— `week09/day57/`
-  - 产出：`ai-testcase-lab`：`src/scorer.py`（评分器 v0：3 维规则 + 相似度 v0 + 总分/判定；查重命中→弃用不进总分 / 一票否决 / 覆盖贡献 ≤2 封顶）、`review/calibration-cases.json`（7 条机读校准）、`docs/scoring.md` v2.1、`review/calibration-cases.md`（CAL-003 订正 + 样例 5/6 标「假设」+ `scorer v0 实测` 节）；`week09/day57/01-评分标准实现笔记.md`（256 行）+ `scorer-思路版.py`（存档）
-  - 实测：7 条校准 **判定一致 5/7**（不一致：CASE-B-002 0.116、CASE-B-003 0.420 —— 手写判「查重命中」但 v0 相似度未到 0.85 → 覆盖贡献 2 → 修改后采用）；CAL-001 5.0 可直接采用、CAL-002 3.0 弃用（有效性 0）、CAL-003 3.1 弃用（可执行性 0）、CASE-B-001 4.6 可直接采用、CASE-B-004 3.7 封顶修改后采用
-  - 相似度 v0：字符 2-gram Jaccard（A 组 0.189/0.000/0.016；B 组 0.116/0.420/0.316/0.138/0.111/0.229）—— **0.85 只定了阈值、没定怎么算相似度** → 12/26 方法对比、12/28–29 阈值实验
-  - 踩坑：路径正则 `(?<![A-Za-z0-9_])` 排除 `emilys/emilyspass`；`executable()` 返回 `(分, 理由)` 要解包；判定顺序 查重命中→一票否决→总分→封顶；查重命中 `total=None`；手写「相似度 >0.85」是假设别硬凑
-  - 问答 5 题：**2 ✅ 3 ⚠️**（Q2 有效性 0 第二条路没说准；Q4 细节词判 4/5 原因说成语义；Q5 相似度没答方法/阈值实验）；今日 3 题 Q131–Q133 已同步（均 🔁；Q132/Q133 已订正答案）
-  - 提交：`ai-testcase-lab` `243a8f0`（骨架拼出 v0）→ `cf5d4f6`（main 接入校准对照）→ `e6e0e82`（校准按实测订正 + scoring v2.1）；`qa-learning` `fa75b11`（12/25 加练记录）+ day57 待提交
-  - 遗留：① 12/26 加练 ✅（12/26 早上完成：EXTRA-001 4/5/5→4.6 可直接采用；EXTRA-002 手写 4/0/1→2.3 弃用 vs 规则 4/3/2→3.1 修改后采用；9 条判定一致 6/9 → 规则盲点记入 day57 README）；② 12/26 周六 Day 58：实现（下）+ 批量跑（相似度方法对比 + 生成/解析 + 批量跑 4 条需求）
-- 下一项：**12/26 周六 Day 58** —— **实现（下）+ 批量跑**（重排表 **#33**，第 3/3 天）
-- 环境备忘（12/24 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `e6e0e82`（Day 57：scorer v0 + 校准按实测订正 + scoring v2.1））；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；**DeepSeek smoke 实测**：请求 `deepseek-chat` → HTTP 200、`pong 🏓`、返回 `model` 显示 `deepseek-flash`（服务端映射，不是错）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）
+- 最后更新：**2026-12-26**
+- 当前：**Day 58 完成 ✅ —— 项目 3 ④：评分标准实现（下）+ 批量跑（#33 第 3/3 天）** —— `week09/day58/`
+  - 产出：`ai-testcase-lab`：scorer 拆 6 模块（`rules.py` / `text_utils.py` / `validity.py` / `executable.py` / `coverage.py` / `scorer.py` 只编排）+ `prompts/v1.md` + `src/generator.py`（DeepSeek，temperature 0.2）+ `src/parser.py`（去围栏 / 取数组 / 校验 + rejects）+ `src/batch.py` + `src/similarity_lab.py`；`reports/run-2026-12-26/results.jsonl`（20 条）+ `reports/similarity-methods.md`（10 对 × 3 方法）；`week09/day58/01-生成与批量跑笔记.md`（324 行）+ `README.md`
+  - 实测：`python src/scorer.py` 拆分后仍 **判定一致 6/9**；`python src/generator.py REQ-A-001 5` → 5 条、拒收 0（某一次）；`python src/batch.py` → **20 条**（A-001 5/0/0·100%·56%；A-002 4/0/1·80%·60%；B-001 5/0/0·100%·67%；C-001 2/0/3·40%·89%）；弃用 2 类：查重命中 G05（与 G04 相似度 0.96）+ C-001 3 条可执行性 0（`ACTION_RE` 词表误伤）
+  - 相似度方法对比：10 对 × 3 方法，**都没有到 0.85**（最高 0.621）；排序一致（字集合 > 2-gram > 3-gram）；文本相似度分不开「换皮重复」和「同场景新用例」→ **12/28–29 做方法 × 阈值实验 + 场景/边界特征**
+  - 踩坑：手册参考跑的数字不能照抄（这轮 A-002 是 4/0/1，只有 G05 0.96，不是 G04/G05 0.89/0.96）；查重依赖 `done` 顺序累积（G04/G05 交换 → 留下的变）；`temperature=0.2` 非 0 → 每组跑 3 次取均值/方差；`str.format` 会被模板 JSON 的 `{}` 报错；parser 的 `scenario_tags` 取交集、空进 rejects（不静默丢）；C-001 词表误伤先记差异，别今天改词表（改则 9 条校准 6/9 + 20 条结果全要重算，12/28 基线不可比）
+  - 问答 5 题：**2 ✅ 2 ⚠️ 1 ❌**（Q1/Q3 对；Q2/Q4 半对；Q5 错 —— 加词表后是否还被否决判断反了，且说不清为什么先记差异、现在改规则会破坏什么）；今日 3 题 Q134–Q136 已同步（Q134 ✅、Q135 🔁、Q136 🔁）
+  - 提交：`ai-testcase-lab` `1ee6647`（拆分 + 生成/解析 + 批量跑 + 相似度方法对比，已与 origin 同步）；`qa-learning` day58 待提交（README/PLAN/题库 + AGENTS.md）
+  - 遗留：① 12/28 早上加练：用 `results.jsonl` 算 4 条需求「AI 没覆盖到的 scenario_tags」缺口表；② 12/28–29：相似度方法 × 阈值实验 + 基线对照（漏测率 / 提效比）+ 每组 3 次取均值/方差
+- 下一项：**12/28 周一 Day 59** —— **实验设计 + 基线对照**（重排表 **#34**；12/27 周日休息）
+- 环境备忘（12/26 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `1ee6647`（Day 58：拆分 scorer + 生成/解析 + 批量跑 20 条 + 相似度方法对比），clean 且与 origin 同步）；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；**DeepSeek smoke 实测**：请求 `deepseek-chat` → HTTP 200、`pong 🏓`、返回 `model` 显示 `deepseek-flash`（服务端映射，不是错）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）；**题库 Q001–Q136（Q134–Q136 为 day58）**
 
 
 ### 已交付

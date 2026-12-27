@@ -151,16 +151,14 @@ git status -sb
 
 > 手动更新，别让它过期。
 
-- 最后更新：**2026-12-26**
-- 当前：**Day 58 完成 ✅ —— 项目 3 ④：评分标准实现（下）+ 批量跑（#33 第 3/3 天）** —— `week09/day58/`
-  - 产出：`ai-testcase-lab`：scorer 拆 6 模块（`rules.py` / `text_utils.py` / `validity.py` / `executable.py` / `coverage.py` / `scorer.py` 只编排）+ `prompts/v1.md` + `src/generator.py`（DeepSeek，temperature 0.2）+ `src/parser.py`（去围栏 / 取数组 / 校验 + rejects）+ `src/batch.py` + `src/similarity_lab.py`；`reports/run-2026-12-26/results.jsonl`（20 条）+ `reports/similarity-methods.md`（10 对 × 3 方法）；`week09/day58/01-生成与批量跑笔记.md`（324 行）+ `README.md`
-  - 实测：`python src/scorer.py` 拆分后仍 **判定一致 6/9**；`python src/generator.py REQ-A-001 5` → 5 条、拒收 0（某一次）；`python src/batch.py` → **20 条**（A-001 5/0/0·100%·56%；A-002 4/0/1·80%·60%；B-001 5/0/0·100%·67%；C-001 2/0/3·40%·89%）；弃用 2 类：查重命中 G05（与 G04 相似度 0.96）+ C-001 3 条可执行性 0（`ACTION_RE` 词表误伤）
-  - 相似度方法对比：10 对 × 3 方法，**都没有到 0.85**（最高 0.621）；排序一致（字集合 > 2-gram > 3-gram）；文本相似度分不开「换皮重复」和「同场景新用例」→ **12/28–29 做方法 × 阈值实验 + 场景/边界特征**
-  - 踩坑：手册参考跑的数字不能照抄（这轮 A-002 是 4/0/1，只有 G05 0.96，不是 G04/G05 0.89/0.96）；查重依赖 `done` 顺序累积（G04/G05 交换 → 留下的变）；`temperature=0.2` 非 0 → 每组跑 3 次取均值/方差；`str.format` 会被模板 JSON 的 `{}` 报错；parser 的 `scenario_tags` 取交集、空进 rejects（不静默丢）；C-001 词表误伤先记差异，别今天改词表（改则 9 条校准 6/9 + 20 条结果全要重算，12/28 基线不可比）
-  - 问答 5 题：**2 ✅ 2 ⚠️ 1 ❌**（Q1/Q3 对；Q2/Q4 半对；Q5 错 —— 加词表后是否还被否决判断反了，且说不清为什么先记差异、现在改规则会破坏什么）；今日 3 题 Q134–Q136 已同步（Q134 ✅、Q135 🔁、Q136 🔁）
-  - 提交：`ai-testcase-lab` `1ee6647`（拆分 + 生成/解析 + 批量跑 + 相似度方法对比，已与 origin 同步）；`qa-learning` `e9f593e`（day58：笔记/README/PLAN/题库）+ `725bca5`（子智能体分工与模板）
-  - 遗留：① 12/28 早上加练：用 `results.jsonl` 算 4 条需求「AI 没覆盖到的 scenario_tags」缺口表；② 12/28–29：相似度方法 × 阈值实验 + 基线对照（漏测率 / 提效比）+ 每组 3 次取均值/方差
-- 下一项：**12/28 周一 Day 59** —— **实验设计 + 基线对照**（重排表 **#34**；12/27 周日休息）
+- 最后更新：**2026-12-27**
+- 当前：**第 10 周复盘 + 12/27 真实模拟（第一次）完成 ✅** —— `week09/周复盘/2026-12-21至12-27.md`
+  - 周复盘（12/21–12/27：CI 收尾 + 项目 3 上半）：38 提交（`qa-learning` 28 + `ai-testcase-lab` 10）；新增题 18 条（Q119–Q136），题库 **136**（唯一编号 Q001–Q136）；笔记 1566 行；加练 12/21–12/26 **6 ✅**；本周无周验收，下一 M4（12/28–1/3）
+  - 本周 3 个弱点：① 从零写不出 generator / parser（只会读、改）② 照手册参考数字（A-002 3/2），没以自己 results.jsonl 的 4/1 为准 ③ 凭感觉下结论没查原因（把需求级 req_id 当用例级标识）
+  - 易错点 4 条（细节词空 → 4 / parser 混合 tags / 0.85 与分布重叠 / 去重不能用 req_id）；题库状态更新：Q127、Q133、Q136 → ✅，Q126 ⬜→🔁，Q131 答案订正（细节词管 4 vs 5，不判 0）
+  - 真实模拟 12/27（第一次）：**6.5/10** —— 8 题判分 + 5 个问题（数字不熟 / 术语与机制精度 / 叙事偏被动 / 缺证据链 / 版本意识对一半）+ 进步点，已追加到复盘末尾
+  - 提交：`qa-learning` `420fe79`（第 10 周复盘 + 题库状态）；模拟记录 + 本 PLAN 更新待提交
+- 下一项：**12/28 周一 Day 59** —— **实验设计 + 基线对照**（重排表 **#34**）；12/28 早上先做加练（覆盖率缺口表：用 `reports/run-2026-12-26/results.jsonl` 算 4 条需求「AI 没覆盖到的 scenario_tags」→ `week09/day58/覆盖率缺口表.md`）
 - 环境备忘（12/26 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `1ee6647`（Day 58：拆分 scorer + 生成/解析 + 批量跑 20 条 + 相似度方法对比），clean 且与 origin 同步）；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；**DeepSeek smoke 实测**：请求 `deepseek-chat` → HTTP 200、`pong 🏓`、返回 `model` 显示 `deepseek-flash`（服务端映射，不是错）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）；**题库 Q001–Q136（Q134–Q136 为 day58）**
 
 

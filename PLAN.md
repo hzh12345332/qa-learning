@@ -151,15 +151,18 @@ git status -sb
 
 > 手动更新，别让它过期。
 
-- 最后更新：**2026-12-27**
-- 当前：**第 10 周复盘 + 12/27 真实模拟（第一次）完成 ✅** —— `week09/周复盘/2026-12-21至12-27.md`
-  - 周复盘（12/21–12/27：CI 收尾 + 项目 3 上半）：38 提交（`qa-learning` 28 + `ai-testcase-lab` 10）；新增题 18 条（Q119–Q136），题库 **136**（唯一编号 Q001–Q136）；笔记 1566 行；加练 12/21–12/26 **6 ✅**；本周无周验收，下一 M4（12/28–1/3）
-  - 本周 3 个弱点：① 从零写不出 generator / parser（只会读、改）② 照手册参考数字（A-002 3/2），没以自己 results.jsonl 的 4/1 为准 ③ 凭感觉下结论没查原因（把需求级 req_id 当用例级标识）
-  - 易错点 4 条（细节词空 → 4 / parser 混合 tags / 0.85 与分布重叠 / 去重不能用 req_id）；题库状态更新：Q127、Q133、Q136 → ✅，Q126 ⬜→🔁，Q131 答案订正（细节词管 4 vs 5，不判 0）
-  - 真实模拟 12/27（第一次）：**6.5/10** —— 8 题判分 + 5 个问题（数字不熟 / 术语与机制精度 / 叙事偏被动 / 缺证据链 / 版本意识对一半）+ 进步点，已追加到复盘末尾
-  - 提交：`qa-learning` `420fe79`（第 10 周复盘 + 题库状态）+ `d8791b0`（12/27 真实模拟记录 + PLAN 进度）
-- 下一项：**12/28 周一 Day 59** —— **实验设计 + 基线对照**（重排表 **#34**）；12/28 加练 ✅（覆盖率缺口表已出：`week09/day58/覆盖率缺口表.md`，A-001 56% / A-002 60% / B-001 67% / C-001 89%；未覆盖 4 / 4 / 3 / 1 个场景）
-- 环境备忘（12/26 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `1ee6647`（Day 58：拆分 scorer + 生成/解析 + 批量跑 20 条 + 相似度方法对比），clean 且与 origin 同步）；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；**DeepSeek smoke 实测**：请求 `deepseek-chat` → HTTP 200、`pong 🏓`、返回 `model` 显示 `deepseek-flash`（服务端映射，不是错）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）；**题库 Q001–Q136（Q134–Q136 为 day58）**
+- 最后更新：**2026-12-28**
+- 当前：**Day 59 完成 ✅ —— 项目 3 ⑤：实验设计 + 基线对照（#34 第 1/2 天）** —— `week09/day59/`
+  - 产出：`ai-testcase-lab`：`docs/experiment.md`（预注册 86 行）+ `src/experiment.py`（baseline / ai / sheet / review）+ `src/threshold_lab.py` + `reports/experiment/`（human / ai / -reviewed 各 15 条 × 3 轮；human-time 9 / ai-time 9 / review-time 3；拒收 0）+ `reports/similarity-threshold.md`（6 节）；`week09/day59/01-实验设计笔记.md`（293 行）+ `README.md`；题库 Q137–Q139（总 **139**）
+  - 实测：人工基线 3 轮 × 3 需求 × 5 条 = 45 条，用时 R1 39.6 / R2 37.7 / R3 34.0 min；AI 3 轮各 15 条、拒收 0，生成 R1 8.9 s / R2 11.2 s / R3 16.4 s；盲评 45 条，复核 17.5 / 17.3 / 13.0 min；规则 vs 人工一致 R1 10/15（67%）、R2 10/15（67%）、R3 7/15（47%）→ 合计 **27/45 = 60%**；人工可采纳率 15/15 = 100%（三轮）
+  - 分歧两类：**A 类 8 条**（规则弃用 vs 人工可直接，全 C-001、`scores=5/0/5`、`executable=0` → `ACTION_RE` 词表误伤 导出 / 写入 / 检查 / 校验）；**B 类 10 条**（7 条 validity=4 补了 403/400/409 未验证细节 → 4.6 ≥3.5 可直接采用；3 条 validity=5 步骤不具体 / 断言不全）
+  - 阈值实验：10 对标注（2 重复 / 8 不重复）× 3 方法 × 17 阈值；0.85 三方法 **TP0 FP0 FN2 TN8**；最佳 2-gram 0.40（0.35、0.40）/ 3-gram 0.30（0.20–0.30）/ 字集合 0.60；均 TP1 FP0 FN1；pilot 40 对影响预览 2-gram 2→11 / 3-gram 1→11 / 字集合 3→13（无标签）；B-001↔B-002 分数倒挂 → 特征问题；**`SIM_THRESHOLD` 保持 0.85 不动**
+  - 踩坑：人工表单不能留表头 / 占位行（会被当用例）；跨轮不查重、轮内 5 条要不同场景；`gen_seconds` 是秒，和复核分钟相加要先 ÷60；一致率不是准确率；`--force` 会覆盖复核数据；**sync_qa 会用笔记覆盖题库已存在题的答案**（Q131 曾被 day57 旧笔记同步回去，已改 day57 笔记 + 重同步）
+  - 问答 5 题：**2 ✅ 3 ⚠️**（Q1 / Q3 对；Q2 / Q4 / Q5 半对）；今日 3 题 Q137–Q139 已同步（均 🔁）
+  - 提交：`ai-testcase-lab` `a4ec196`（已推送，clean）；`qa-learning` 待提交（笔记 + README + PLAN + 题库 + day57 Q131）
+  - 遗留：① 12/29 加练（纯生成 vs 端到端提效比）；② 12/29 Day 60（#34 第 2/2 天）：指标量化 + 可视化 + `reports/experiment-report.md` + 图；③ 12/30 收尾 / README / 简历素材；12/31 简历定稿
+- 下一项：**12/29 周二 Day 60** —— **指标量化 + 可视化**（重排表 **#34** 第 2/2 天）；12/29 早上先做加练（纯生成 vs 端到端提效比）
+- 环境备忘（12/28 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `a4ec196`（Day 59：实验设计 + 基线对照 + 阈值实验），clean 且与 origin 同步）；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；**DeepSeek smoke 实测**：请求 `deepseek-chat` → HTTP 200、`pong 🏓`、返回 `model` 显示 `deepseek-flash`（服务端映射，不是错）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）；**题库 Q001–Q139（Q137–Q139 为 day59）**
 
 
 ### 已交付

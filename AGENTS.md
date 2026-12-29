@@ -187,7 +187,7 @@
   踩过两次：Day34 用 `grep | head -6` 说「笔记里没有备注」（实际 L205 有）；Day36 用 `sed ... | tail -10` 看 §4.5，说「注解没加」（用户早就加了）。
   **截断只能证明「我没看到」，不能证明「全文里没有」。**
 - **读工作区外的文件不要带 `sandbox_permissions`** —— 默认权限就能读（2026-12-17 实测）；
-  只有**写** D 盘才要提权（`edit` / `write` + `danger-full-access`）。别为了让 AI 读而让用户反复点授权。
+  只有**写** D 盘才要提权（当前会话：`ops_bash` + `sandbox_permissions: danger-full-access`）。别为了让 AI 读而让用户反复点授权。
 
 - **不要把口令写进仓库 / 笔记 / 聊天 / 截图** —— API key、webhook URL、凭据等只放 `.env`（`.gitignore` 忽略）或 Jenkins 凭据；终端里用 `$VAR` 展开、不要 `echo` 出来；贴终端输出前扫一眼有没有 `sk-` / `key=` 这类串（12/23 企微 webhook、12/24 DeepSeek key 都按这个处理）。万一泄露：**第一步在平台吊销 / 轮换 key**，再清仓库（`git rm --cached` + 清历史）。
 
@@ -215,5 +215,6 @@
 > - `子智能体-审笔记任务.md` —— 新开 `subagent`，**只做阶段 1**（读笔记 + 体检 + findings 带行号 + 今日 3 题判定 + 5 个口头问题）→ 返回摘要后任务结束。**阶段 2/3 由主智能体做（2026-12-28 定）**：判 5 题 + 追加「今日问答」+ 复查 + 写 README + 更新 PLAN + 提交命令（5 题判分要看用户回答的上下文、要写 D 盘，子智能体权限与上下文都不如主线）。
 > 主智能体负责：项目过程中的问题、设计取舍、跨天计划与纪律、最终把关（看子智能体返回的证据行：`[§7 校验] OK` / `saved:` / `判定一致 x/y`）。
 > 子智能体的中间过程不进主上下文 —— 只回传摘要；**不要让子智能体贴全文**。
-> **子智能体写 D 盘会被拒**（`the user rejected escalating this operation`，弹窗也不会出现）—— `qa-learning` / `ai-testcase-lab` 对子智能体只读；要落盘的（今日问答段落 / README 全文 / PLAN 改动）由子智能体**返回原文**，**主智能体**用 `edit`/`write` + `sandbox_permissions: danger-full-access` 落盘。G 盘（`逐日手册/`、`工具脚本/`、`子智能体模板/`、`scratch/`）子智能体可直接写。
+> **子智能体写 D 盘会被拒**（`the user rejected escalating this operation`，弹窗也不会出现）—— `qa-learning` / `ai-testcase-lab` 对子智能体只读；要落盘的（今日问答段落 / README 全文 / PLAN 改动）由子智能体**返回原文**，**主智能体**用 `ops_bash` + `sandbox_permissions: danger-full-access` 落盘（当前会话没有 `write`/`edit` 原生工具；`ops_write_file` 写 D 盘会被 POLICY_DENIED）。G 盘（`逐日手册/`、`工具脚本/`、`子智能体模板/`、`scratch/`）子智能体可直接写。
 > 模板是 2026-12-26 首版，头几次用发现不好使就改它（改完说一声，别让它悄悄漂）。2026-12-28 改：审笔记模板缩到**只做阶段 1**（5 题判分与落盘归主线）。
+> 2026-12-29 补：**工具名只有 `ops_*`**（`ops_inspect_local_file` / `ops_bash` / `ops_grep` / `ops_glob`），没有 `read` / `bash` / `write` / `edit` —— 发给子智能体的任务开头要带一句，模板头部也加了「工具名」块（子智能体调 `read` 会 `unknown tool`、卡住）。

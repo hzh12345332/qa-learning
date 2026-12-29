@@ -155,7 +155,7 @@ git status -sb
 - 当前：**Day 59 完成 ✅ —— 项目 3 ⑤：实验设计 + 基线对照（#34 第 1/2 天）** —— `week09/day59/`
   - 产出：`ai-testcase-lab`：`docs/experiment.md`（预注册 86 行）+ `src/experiment.py`（baseline / ai / sheet / review）+ `src/threshold_lab.py` + `reports/experiment/`（human / ai / -reviewed 各 15 条 × 3 轮；human-time 9 / ai-time 9 / review-time 3；拒收 0）+ `reports/similarity-threshold.md`（6 节）；`week09/day59/01-实验设计笔记.md`（293 行）+ `README.md`；题库 Q137–Q139（总 **139**）
   - 实测：人工基线 3 轮 × 3 需求 × 5 条 = 45 条，用时 R1 39.6 / R2 37.7 / R3 34.0 min；AI 3 轮各 15 条、拒收 0，生成 R1 8.9 s / R2 11.2 s / R3 16.4 s；盲评 45 条，复核 17.5 / 17.3 / 13.0 min；规则 vs 人工一致 R1 10/15（67%）、R2 10/15（67%）、R3 7/15（47%）→ 合计 **27/45 = 60%**；人工可采纳率 15/15 = 100%（三轮）
-  - 分歧两类：**A 类 8 条**（规则弃用 vs 人工可直接，全 C-001、`scores=5/0/5`、`executable=0` → `ACTION_RE` 词表误伤 导出 / 写入 / 检查 / 校验）；**B 类 10 条**（7 条 validity=4 补了 403/400/409 未验证细节 → 4.6 ≥3.5 可直接采用；3 条 validity=5 步骤不具体 / 断言不全）
+  - 分歧两类：**A 类 8 条**（规则弃用 vs 人工可直接，全 C-001、`executable=0`、`coverage=5`（6 条 validity=5 + 2 条 validity=4）→ `ACTION_RE` 没收录「导出 / 生成 / 检查 / 查询 / 读取 / 执行」等动词）；**B 类 10 条**（7 条 validity=4 补了 403/400/409 未验证细节 → 4.6 ≥3.5 可直接采用；3 条 validity=5 步骤不具体 / 断言不全）
   - 阈值实验：10 对标注（2 重复 / 8 不重复）× 3 方法 × 17 阈值；0.85 三方法 **TP0 FP0 FN2 TN8**；最佳 2-gram 0.40（0.35、0.40）/ 3-gram 0.30（0.20–0.30）/ 字集合 0.60；均 TP1 FP0 FN1；pilot 40 对影响预览 2-gram 2→11 / 3-gram 1→11 / 字集合 3→13（无标签）；B-001↔B-002 分数倒挂 → 特征问题；**`SIM_THRESHOLD` 保持 0.85 不动**
   - 踩坑：人工表单不能留表头 / 占位行（会被当用例）；跨轮不查重、轮内 5 条要不同场景；`gen_seconds` 是秒，和复核分钟相加要先 ÷60；一致率不是准确率；`--force` 会覆盖复核数据；**sync_qa 会用笔记覆盖题库已存在题的答案**（Q131 曾被 day57 旧笔记同步回去，已改 day57 笔记 + 重同步）
   - 问答 5 题：**2 ✅ 3 ⚠️**（Q1 / Q3 对；Q2 / Q4 / Q5 半对）；今日 3 题 Q137–Q139 已同步（均 🔁）

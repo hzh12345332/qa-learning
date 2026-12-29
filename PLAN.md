@@ -159,9 +159,9 @@ git status -sb
   - 阈值实验：10 对标注（2 重复 / 8 不重复）× 3 方法 × 17 阈值；0.85 三方法 **TP0 FP0 FN2 TN8**；最佳 2-gram 0.40（0.35、0.40）/ 3-gram 0.30（0.20–0.30）/ 字集合 0.60；均 TP1 FP0 FN1；pilot 40 对影响预览 2-gram 2→11 / 3-gram 1→11 / 字集合 3→13（无标签）；B-001↔B-002 分数倒挂 → 特征问题；**`SIM_THRESHOLD` 保持 0.85 不动**
   - 踩坑：人工表单不能留表头 / 占位行（会被当用例）；跨轮不查重、轮内 5 条要不同场景；`gen_seconds` 是秒，和复核分钟相加要先 ÷60；一致率不是准确率；`--force` 会覆盖复核数据；**sync_qa 会用笔记覆盖题库已存在题的答案**（Q131 曾被 day57 旧笔记同步回去，已改 day57 笔记 + 重同步）
   - 问答 5 题：**2 ✅ 3 ⚠️**（Q1 / Q3 对；Q2 / Q4 / Q5 半对）；今日 3 题 Q137–Q139 已同步（均 🔁）
-  - 提交：`ai-testcase-lab` `a4ec196`（已推送，clean）；`qa-learning` 待提交（笔记 + README + PLAN + 题库 + day57 Q131）
-  - 遗留：① 12/29 加练（纯生成 vs 端到端提效比）；② 12/29 Day 60（#34 第 2/2 天）：指标量化 + 可视化 + `reports/experiment-report.md` + 图；③ 12/30 收尾 / README / 简历素材；12/31 简历定稿
-- 下一项：**12/29 周二 Day 60** —— **指标量化 + 可视化**（重排表 **#34** 第 2/2 天）；12/29 早上先做加练（纯生成 vs 端到端提效比）
+  - 提交：`ai-testcase-lab` `a4ec196`（已推送，clean）；`qa-learning` `2d0e38f`（day59 笔记 / README / PLAN）+ `d8f1443`（题库 Q137–Q139 + day57 Q131）+ `2175273`（子智能体分工调整）
+  - 遗留：① 12/29 加练 ✅（纯生成 267.0 / 202.0 / 124.4× vs 端到端 2.24 / 2.16 / 2.56×；`ai-testcase-lab/scripts/efficiency.py`）；② 12/29 Day 60（#34 第 2/2 天）：指标量化 + 可视化 + `reports/experiment-report.md` + 图；③ 12/30 收尾 / README / 简历素材；12/31 简历定稿
+- 下一项：**12/29 周二 Day 60** —— **指标量化 + 可视化**（重排表 **#34** 第 2/2 天）；12/29 加练 ✅（纯生成 vs 端到端提效比，见 `week09/day59/README.md`）
 - 环境备忘（12/28 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `a4ec196`（Day 59：实验设计 + 基线对照 + 阈值实验），clean 且与 origin 同步）；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；**DeepSeek smoke 实测**：请求 `deepseek-chat` → HTTP 200、`pong 🏓`、返回 `model` 显示 `deepseek-flash`（服务端映射，不是错）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）；**题库 Q001–Q139（Q137–Q139 为 day59）**
 
 

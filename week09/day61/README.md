@@ -21,7 +21,7 @@
 | 怎么跑 | 复算 4 条（metrics / report / charts / threshold_lab；不调 API、不改数据）+ 重采 4 条（baseline / ai / sheet / review；会覆盖对应数据；ai 调 DeepSeek）；`.env` 不进 Git、ai 需联网；4 条复算跑完 `git status` 仍 clean |
 | 简历素材 | `项目：AI 辅助测试用例生成与质量评测量化平台（3 维评分 + 7 指标 + 预注册对照实验）`；`实做结果：端到端 2.32× ± 0.21（含人工复核）｜漏测率 7.7%（2/26）｜规则有效率 82.2% ± 3.8pp`；`取舍：把 13.0–17.5 min/轮复核计入提效比分母，不报 197.8×；0.85 因正例 2 个、分数倒挂保持不动` |
 | 笔记 | 153 行；体检 10 项 OK；今日 3 题 Q143–Q145 已入库（总 145，均 🔁） |
-| 提交 | `ai-testcase-lab` 待提交（`README.md`）；`qa-learning` 待提交（day61 + 题库 + README + PLAN） |
+| 提交 | `ai-testcase-lab` `a4d65ad`（README 终版）；`qa-learning` `8b5d43f`（day61 笔记 / README / PLAN / 题库） |
 
 ## 怎么跑 / 验证
 

@@ -159,8 +159,8 @@ git status -sb
   - 口径/坑：数字唯一来源 `metrics.json`（report / charts 不算数）；覆盖率「每轮平均」vs 漏测率「3 轮并集」（分母 27 vs 26）；漏测率不是「被采用」用例算（弃用/查重命中计入覆盖）；`gen_seconds` 秒 → ÷60；纯生成 197.8× 别当主指标（复核占端到端 97.9–99.2%）；报均值 ± 样本标准差（n−1），不报最高；`stdev` vs `pstdev` 跟「和谁比」无关
   - 问答 5 题：**1 ✅ 3 ⚠️ 1 ❌**（Q4 对；Q1/Q2/Q5 半对；Q3 错：n−1 vs n 与「和谁比」无关）；今日 3 题 Q140–Q142 已同步（均 🔁）
   - 提交：`ai-testcase-lab` 待提交（metrics / report / charts + metrics.json + experiment-report.md + figures/）；`qa-learning` 待提交（day60 笔记 + README + PLAN + 题库 + 错题本 + AGENTS）
-  - 遗留：① 12/30 加练（README 第一屏 3 句话草稿）；② 12/30 Day 61（#35）：项目 3 收尾 + README + 简历素材；12/31 简历定稿；1/1–1/2 八股；1/3 休息 + M4 验收；1/4 起投递
-- 下一项：**12/30 周三 Day 61** —— **项目 3 收尾 + README + 简历素材**（重排表 **#35**）；12/30 早上先做加练（README 第一屏 3 句话草稿）
+  - 遗留：① 12/30 加练 ✅（README 第一屏 3 句话草稿 `week09/day60/02-README第一屏草稿.md`）；② 12/30 Day 61（#35）：项目 3 收尾 + README + 简历素材；12/31 简历定稿；1/1–1/2 八股；1/3 休息 + M4 验收；1/4 起投递
+- 下一项：**12/30 周三 Day 61** —— **项目 3 收尾 + README + 简历素材**（重排表 **#35**）；12/30 加练 ✅（`week09/day60/02-README第一屏草稿.md`）
 - 环境备忘（12/29 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `a310468`（12/29 加练：scripts/efficiency.py；Day 60 的 metrics / report / charts 待提交），clean 且与 origin 同步）；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；**DeepSeek smoke 实测**：请求 `deepseek-chat` → HTTP 200、`pong 🏓`、返回 `model` 显示 `deepseek-flash`（服务端映射，不是错）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）；**题库 Q001–Q142（Q140–Q142 为 day60）；错题本 `错题本/代码读写错题本.md`（C001–C003）**
 
 

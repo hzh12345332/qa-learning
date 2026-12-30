@@ -151,17 +151,16 @@ git status -sb
 
 > 手动更新，别让它过期。
 
-- 最后更新：**2026-12-29**
-- 当前：**Day 60 完成 ✅ —— 项目 3 ⑥：指标量化 + 可视化（#34 第 2/2 天）** —— `week09/day60/`
-  - 产出：`ai-testcase-lab`：`src/metrics.py`（只读 Day59 数据 → 7 指标 + 3 轮均值 ± 样本标准差 → `reports/experiment/metrics.json`）+ `src/report.py`（→ `reports/experiment-report.md` §0–§9）+ `src/charts.py`（→ `reports/figures/` 4 SVG + `index.html`；本机无 matplotlib → stdlib）+ `docs/experiment.md` 口径；`week09/day60/01-指标量化与可视化笔记.md`（214 行）+ `README.md`；题库 Q140–Q142（总 **142**）；**新开 `错题本/代码读写错题本.md`**（C001–C003）
-  - 实测：端到端提效比 **2.32× ± 0.21**（2.24 / 2.16 / 2.56）；纯生成 197.8× ± 71.4（仅参考）；漏测率 **7.7%（2/26）**（B-001 两个场景；反向 1/25 = 4.0%）；规则有效率 82.2% ± 3.8pp；人工可采纳率 100%；一致率 60.0% ± 11.5pp（27/45）；覆盖率 AI 80.2% ± 7.7pp / 人工 59.3% ± 3.7pp；输出一致性 AI 0.832 vs 人工 0.498；拒收 0/45
-  - 分歧：A 类 8（全 C-001、executable=0、**6×5/0/5 + 2×4/0/5**、ACTION_RE 漏 导出/生成/检查/查询/读取/执行）+ B 类 10（7 validity=4 + 3 validity=5）；阈值 0.85 三方法 TP0 FP0 FN2 TN8，best 2-gram 0.40 / 3-gram 0.30 / 字集合 0.60，pilot 2→11 / 1→11 / 3→13，**`SIM_THRESHOLD` 保持 0.85 不动**
-  - 口径/坑：数字唯一来源 `metrics.json`（report / charts 不算数）；覆盖率「每轮平均」vs 漏测率「3 轮并集」（分母 27 vs 26）；漏测率不是「被采用」用例算（弃用/查重命中计入覆盖）；`gen_seconds` 秒 → ÷60；纯生成 197.8× 别当主指标（复核占端到端 97.9–99.2%）；报均值 ± 样本标准差（n−1），不报最高；`stdev` vs `pstdev` 跟「和谁比」无关
-  - 问答 5 题：**1 ✅ 3 ⚠️ 1 ❌**（Q4 对；Q1/Q2/Q5 半对；Q3 错：n−1 vs n 与「和谁比」无关）；今日 3 题 Q140–Q142 已同步（均 🔁）
-  - 提交：`ai-testcase-lab` 待提交（metrics / report / charts + metrics.json + experiment-report.md + figures/）；`qa-learning` 待提交（day60 笔记 + README + PLAN + 题库 + 错题本 + AGENTS）
-  - 遗留：① 12/30 加练 ✅（README 第一屏 3 句话草稿 `week09/day60/02-README第一屏草稿.md`）；② 12/30 Day 61（#35）：项目 3 收尾 + README + 简历素材；12/31 简历定稿；1/1–1/2 八股；1/3 休息 + M4 验收；1/4 起投递
-- 下一项：**12/30 周三 Day 61** —— **项目 3 收尾 + README + 简历素材**（重排表 **#35**）；12/30 加练 ✅（`week09/day60/02-README第一屏草稿.md`）
-- 环境备忘（12/29 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `a310468`（12/29 加练：scripts/efficiency.py；Day 60 的 metrics / report / charts 待提交），clean 且与 origin 同步）；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；**DeepSeek smoke 实测**：请求 `deepseek-chat` → HTTP 200、`pong 🏓`、返回 `model` 显示 `deepseek-flash`（服务端映射，不是错）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）；**题库 Q001–Q142（Q140–Q142 为 day60）；错题本 `错题本/代码读写错题本.md`（C001–C003）**
+- 最后更新：**2026-12-30**
+- 当前：**Day 61 完成 ✅ —— 项目 3 收尾 + README + 简历素材（#35）** —— `week09/day61/`
+  - 产出：`ai-testcase-lab/README.md` 终版（15 → 83 行：第一屏 7 行结论表 + 4 图内嵌 + index.html 相对链接 + 怎么跑 4 复算 / 4 重采 + 已知问题与下一步 A 8 + B 10 + v2 + 0.85 证据 + 限制与偏差 7 条）；`week09/day61/01-项目3收尾与README笔记.md`（153 行）+ `README.md`；简历素材 1 句 + 3 数字 + 1 取舍（A 复核计入分母；B/C 备选）；题库 Q143–Q145（总 **145**，均 🔁）
+  - 数字：端到端 2.32× ± 0.21（含复核 13.0–17.5 min、占 97.9–99.2%）；漏测率 7.7%（2/26，B-001 主播取消直播、通知被关闭）；规则有效率 82.2% ± 3.8pp；人工可采纳率 100%（45/45）；一致率 60.0%（27/45）；覆盖率 AI 80.2 ± 7.7pp / 人工 59.3 ± 3.7pp；一致性 AI 0.832 vs 人工 0.498
+  - 问答 5 题：**1 ✅ 4 ⚠️**（Q2 对；Q1 / Q3 / Q4 / Q5 半对 —— 漏测率不是比值、26/25 都是 3 轮并集；规则有效率只用规则 verdict；阈值下一步是扩标注/三元组；validity=4 封顶修改后采用）；今日 3 题 Q143–Q145 已同步（均 🔁）
+  - 踩坑：第一屏不能只有一句长句（7 指标 7 行表 + 口径）；指针用相对路径；README 的「复算 4 条」与「重采 4 条」分组；规则有三档（本次修改后采用 0 条 ≠ 没这档）；限制与偏差每条写影响；复算不改数据、`ai` 会调 API
+  - 提交：`ai-testcase-lab` 待提交（`README.md`）；`qa-learning` 待提交（day61 + 题库 + README + PLAN）
+  - 遗留：① 12/31 加练（90 秒项目口述 + 2 追问答案 → `week09/day61/02-项目3口述草稿.md`）；② 12/31 Day 62（#36）：简历定稿；1/1–1/2 八股 A/B/C；1/3 休息 + M4 验收（项目 3 能演示 + 简历终稿）；1/4 起投递
+- 下一项：**12/31 周四 Day 62** —— **简历定稿**（重排表 **#36**）；12/31 早上先做加练（90 秒项目口述 + 2 追问答案）
+- 环境备忘（12/30 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `6e6ea62`（Day 60：指标量化 + 可视化；Day 61 README 待提交），clean 且与 origin 同步）；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；**DeepSeek smoke 实测**：请求 `deepseek-chat` → HTTP 200、`pong 🏓`、返回 `model` 显示 `deepseek-flash`（服务端映射，不是错）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）；**题库 Q001–Q145（Q143–Q145 为 day61）；错题本 `错题本/代码读写错题本.md`（C001–C003）**
 
 
 ### 已交付

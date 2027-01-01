@@ -151,16 +151,16 @@ git status -sb
 
 > 手动更新，别让它过期。
 
-- 最后更新：**2026-12-30**
-- 当前：**Day 61 完成 ✅ —— 项目 3 收尾 + README + 简历素材（#35）** —— `week09/day61/`
-  - 产出：`ai-testcase-lab/README.md` 终版（15 → 83 行：第一屏 7 行结论表 + 4 图内嵌 + index.html 相对链接 + 怎么跑 4 复算 / 4 重采 + 已知问题与下一步 A 8 + B 10 + v2 + 0.85 证据 + 限制与偏差 7 条）；`week09/day61/01-项目3收尾与README笔记.md`（153 行）+ `README.md`；简历素材 1 句 + 3 数字 + 1 取舍（A 复核计入分母；B/C 备选）；题库 Q143–Q145（总 **145**，均 🔁）
-  - 数字：端到端 2.32× ± 0.21（含复核 13.0–17.5 min、占 97.9–99.2%）；漏测率 7.7%（2/26，B-001 主播取消直播、通知被关闭）；规则有效率 82.2% ± 3.8pp；人工可采纳率 100%（45/45）；一致率 60.0%（27/45）；覆盖率 AI 80.2 ± 7.7pp / 人工 59.3 ± 3.7pp；一致性 AI 0.832 vs 人工 0.498
-  - 问答 5 题：**1 ✅ 4 ⚠️**（Q2 对；Q1 / Q3 / Q4 / Q5 半对 —— 漏测率不是比值、26/25 都是 3 轮并集；规则有效率只用规则 verdict；阈值下一步是扩标注/三元组；validity=4 封顶修改后采用）；今日 3 题 Q143–Q145 已同步（均 🔁）
-  - 踩坑：第一屏不能只有一句长句（7 指标 7 行表 + 口径）；指针用相对路径；README 的「复算 4 条」与「重采 4 条」分组；规则有三档（本次修改后采用 0 条 ≠ 没这档）；限制与偏差每条写影响；复算不改数据、`ai` 会调 API
-  - 提交：`ai-testcase-lab` `a4d65ad`（README 终版）；`qa-learning` `8b5d43f`（day61 笔记/README/PLAN/题库）+ `b4697c0`（12/30 加练草稿）+ `f1b94cf`（day60）+ `90432e8`（错题本）+ `2f33337`（工具名说明）
-  - 遗留：① 12/31 加练（90 秒项目口述 + 2 追问答案 → `week09/day61/02-项目3口述草稿.md`）；② 12/31 Day 62（#36）：简历定稿；1/1–1/2 八股 A/B/C；1/3 休息 + M4 验收（项目 3 能演示 + 简历终稿）；1/4 起投递
-- 下一项：**12/31 周四 Day 62** —— **简历定稿**（重排表 **#36**）；12/31 早上先做加练（90 秒项目口述 + 2 追问答案）
-- 环境备忘（12/30 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `6e6ea62`（Day 60：指标量化 + 可视化；Day 61 README 待提交），clean 且与 origin 同步）；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；**DeepSeek smoke 实测**：请求 `deepseek-chat` → HTTP 200、`pong 🏓`、返回 `model` 显示 `deepseek-flash`（服务端映射，不是错）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）；**题库 Q001–Q145（Q143–Q145 为 day61）；错题本 `错题本/代码读写错题本.md`（C001–C003）**
+- 最后更新：**2027-01-01**
+- 当前：**Day 62 完成 ✅ —— 简历定稿（#36）** —— `week09/day62/`
+  - 产出：`D:\work\resume\03-简历终稿.md`（48 行，**不进仓库**）+ 一页版 `侯振昊-测试开发工程师-简历.pdf`（1 页）/.docx + `BOSS在线简历导出-备份.pdf`（仅备份）；`week09/day62/01-简历定稿笔记.md`（179 行：五章 + §3.1–3.4 / §4.1–4.5 + Q146–Q148 + 今日问答 5 题）+ `README.md`；12/31 加练 `week09/day61/02-项目3口述草稿.md`；题库 Q146–Q148（总 **148**，均 🔁）
+  - 数字：2.32× ± 0.21（2.24/2.16/2.56）；7.7%（2/26）；82.2% ± 3.8pp；100%（45/45）；60.0%（27/45）；覆盖率 AI 80.2±7.7pp / 人工 59.3±3.7pp；一致性 0.832 / 0.498；197.8× ± 71.4 仅参考
+  - 问答：今日 3 题 Q146 ✅ / Q147 ⚠️ / Q148 ⚠️；今日问答 5 题 **0 ✅ 5 ⚠️**（2.30 是均值比不是单轮；±0.21 是样本标准差不是方差；阈值下一步先扩标注/三元组；3 维评分是方法不是成果）
+  - 踩坑：md/一页版/BOSS 三版本一度 8 处不一致（手机/学校/专业/岗位/时间/工作经验/薪资/项目时间）→ 终稿 md 是唯一事实来源，PDF 由 md 重生成、BOSS 只能网页改；真实简历（手机/邮箱/出生年月/公司名/薪资）不进公开仓库；模板占位符 `[X]` 体检抓不到要人工扫；「13 处」改「多处」、删「违禁词范围过窄」；BOSS 岗位只能选「直播运营」（PDF 写「直播运营助理」）
+  - 提交：⏳ 待提交（`qa-learning`：day62 笔记/README/PLAN/题库 + 12/31 口述稿；`ai-testcase-lab` 今天未改、clean）
+  - 遗留：① 1/1 加练（60 秒自我介绍）顺延到 1/2 早上 → `week09/day62/02-自我介绍60秒.md`；② 1/2 Day 63 八股 A/B/C 一天版 + 自测；③ 1/3 休息 + M4 验收（项目 3 能演示 + 简历终稿，均已达成，只核对）；④ 1/4 起投递不延（上午 D/E/F/G，下午投 5 家）
+- 下一项：**1/2 周五 Day 63** —— **八股 A/B/C 一天版 + 自测**（重排表 #37；1/1 元旦休息不占号，Day 编号顺延：1/2=Day 63、1/4=Day 64）
+- 环境备忘（2027-01-01 更新）：Jenkins **2.580.3** 在云服务器 —— SSH 隧道 `ssh -N -L 8080:127.0.0.1:8080 qa` → `http://localhost:8080`（安全组 8080 没开）；jobs `day51-hello` / `day51-pipeline` / `day52-project1`；`day52-project1` 触发器 `H 2 * * *` + `H/15 * * * *`；凭据 `wecom-webhook`（Secret text）；`jenkins` 已入 docker 组；Jenkinsfile 在 `week06/project1/Jenkinsfile`；镜像 `project1-tests:jenkins`；`junit.xml` 在 `week06/project1/reports/`；GitHub Actions workflow `.github/workflows/project1-tests.yml`；**项目 3 独立仓库 `ai-testcase-lab`**（本地 `D:\work\ai-testcase-lab`，remote `github.com/hzh12345332/ai-testcase-lab`，最新 commit `a4d65ad`（Day 61：README 终版），clean 且与 origin 同步）；DeepSeek key 在 `ai-testcase-lab/.env`（`DEEPSEEK_API_KEY`，不进 Git）；**DeepSeek smoke 实测**：请求 `deepseek-chat` → HTTP 200、`pong 🏓`、返回 `model` 显示 `deepseek-flash`（服务端映射，不是错）；数据 4 条（A×2/B×1/C×1；simple×2/medium×1/complex×1）；**题库 Q001–Q148（Q146–Q148 为 day62）；错题本 `错题本/代码读写错题本.md`（C001–C003）；简历终稿在 `D:\work\resume\`（不进仓库）**
 
 
 ### 已交付
